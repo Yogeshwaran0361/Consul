@@ -10,15 +10,16 @@ import CustomCursor from './components/CustomCursor';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import AboutSection from './components/AboutSection';
-import InteractiveShowroom from './components/InteractiveShowroom';
 import ServicesSection from './components/ServicesSection';
+import HandoverExperience from './components/HandoverExperience';
 import SuccessStories from './components/SuccessStories';
 import SoldBusGallery from './components/SoldBusGallery';
-import HowItWorks from './components/HowItWorks';
+import JourneyTimeline from './components/JourneyTimeline';
 import EnquirySection from './components/EnquirySection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import FloatingContact from './components/FloatingContact';
+import MobileContactBar from './components/MobileContactBar';
 import ImageLightbox from './components/ImageLightbox';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -30,20 +31,20 @@ export default function App() {
     index: null,
   });
 
+  // Use Lenis ONLY on fine-pointer desktop screens so mobile keeps silky native touch scrolling
   useEffect(() => {
     const prefersReduced = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches;
-    if (prefersReduced) return;
+    const isDesktop = window.matchMedia('(min-width: 1024px) and (pointer: fine)').matches;
+    if (prefersReduced || !isDesktop) return;
 
     const lenis = new Lenis({
-      duration: 1.12,
+      duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.2,
     });
     lenisRef.current = lenis;
-
     lenis.on('scroll', ScrollTrigger.update);
 
     const tickerFn = (time) => {
@@ -59,11 +60,22 @@ export default function App() {
     };
   }, []);
 
+  // Refresh ScrollTrigger once window resources/images settle
+  useEffect(() => {
+    const onLoad = () => ScrollTrigger.refresh();
+    window.addEventListener('load', onLoad, { once: true });
+    const t = window.setTimeout(() => ScrollTrigger.refresh(), 500);
+    return () => {
+      window.removeEventListener('load', onLoad);
+      window.clearTimeout(t);
+    };
+  }, []);
+
   const handleNavigate = useCallback((id) => {
     const target = document.getElementById(id);
     if (!target) return;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: -20, duration: 1.05 });
+      lenisRef.current.scrollTo(target, { offset: -20, duration: 0.95 });
     } else {
       target.scrollIntoView({ behavior: 'smooth' });
     }
@@ -83,12 +95,12 @@ export default function App() {
   }, []);
 
   const handleLoaderDone = useCallback(() => {
-    window.setTimeout(() => ScrollTrigger.refresh(), 120);
+    window.setTimeout(() => ScrollTrigger.refresh(), 140);
   }, []);
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#080A0D] text-[#F5F3EE]">
+      <div className="relative min-h-screen bg-[#07090C] text-[#F5F3EE]">
         <LoadingScreen onDone={handleLoaderDone} />
         <ScrollProgress />
         <CustomCursor />
@@ -100,19 +112,18 @@ export default function App() {
             onOpenBus={(bus) => handleOpenBus(bus, SOLD_BUSES)}
           />
           <AboutSection onOpenBus={(bus) => handleOpenBus(bus, SOLD_BUSES)} />
-          <InteractiveShowroom
-            onOpenBus={(bus) => handleOpenBus(bus, SOLD_BUSES)}
-          />
           <ServicesSection />
-          <SuccessStories onOpenBus={(bus) => handleOpenBus(bus, SOLD_BUSES)} />
+          <HandoverExperience onOpenBus={handleOpenBus} />
+          <SuccessStories onOpenBus={handleOpenBus} />
           <SoldBusGallery onOpenBus={handleOpenBus} />
-          <HowItWorks />
+          <JourneyTimeline />
           <EnquirySection />
           <ContactSection />
         </main>
 
         <Footer onNavigate={handleNavigate} />
         <FloatingContact />
+        <MobileContactBar />
 
         <ImageLightbox
           items={lightboxState.items}

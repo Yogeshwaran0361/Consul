@@ -8,7 +8,7 @@ export const BUSINESS = {
   whatsappNumber: '919597977336',
   instagramHandle: '@srisabaribusconsultingkkdipdkt',
   instagramUrl:
-    'https://www.instagram.com/srisabaribusconsultingkkdipdkt?avpt=bmZ5cGs4Zm81aXpy',
+    'https://www.instagram.com/srisabaribusconsultingkkdipdkt/',
   facebookUrl: 'https://www.facebook.com/share/1Qa2LR2ycP/',
   description:
     'Professional used bus buying, selling and consultancy. Connecting the right buses with the right people through transparent guidance and direct communication.',

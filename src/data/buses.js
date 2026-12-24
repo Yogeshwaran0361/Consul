@@ -273,7 +273,19 @@ export const GALLERY_FILTERS = [
 ];
 
 export const HERO_SHOWCASE = SOLD_BUSES.filter((b) => b.featuredInHero);
-export const SHOWROOM_BUSES = SOLD_BUSES.filter((b) => b.featuredInShowroom);
+
+// Handover Experience showcases distinct real handovers to avoid unnecessary repetition
+export const HANDOVER_EXPERIENCE_BUSES = [
+  'siyaraa',
+  'visalatshi-rms',
+  'sri-azhagarmalaiyan',
+  'nnl-sri-panndiya',
+  'bharathi',
+]
+  .map((id) => SOLD_BUSES.find((b) => b.id === id))
+  .filter(Boolean);
+
+export const SHOWROOM_BUSES = HANDOVER_EXPERIENCE_BUSES;
 
 export const SERVICES = [
   {

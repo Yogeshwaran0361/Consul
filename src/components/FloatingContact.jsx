@@ -13,7 +13,7 @@ export default function FloatingContact() {
       href: BUSINESS.telHref,
       icon: Phone,
       external: false,
-      bg: 'bg-[#161B23] text-[#F5F3EE] border-white/15 hover:border-[#D9A441] hover:text-[#D9A441]',
+      bg: 'bg-[#151921] text-[#F5F3EE] border-white/15 hover:border-[#D9A441] hover:text-[#FFE4A1]',
     },
     {
       label: 'WhatsApp Us',
@@ -23,23 +23,23 @@ export default function FloatingContact() {
       bg: 'bg-[#1F8A50] text-white border-[#2AB369]/50 hover:bg-[#249E5B]',
     },
     {
-      label: 'Visit Instagram',
+      label: 'Instagram',
       href: BUSINESS.instagramUrl,
       icon: InstagramIcon,
       external: true,
-      bg: 'bg-[#161B23] text-[#F5F3EE] border-white/15 hover:border-[#D9A441] hover:text-[#D9A441]',
+      bg: 'bg-[#151921] text-[#F5F3EE] border-white/15 hover:border-[#D9A441] hover:text-[#FFE4A1]',
     },
     {
-      label: 'Visit Facebook',
+      label: 'Facebook',
       href: BUSINESS.facebookUrl,
       icon: FacebookIcon,
       external: true,
-      bg: 'bg-[#161B23] text-[#F5F3EE] border-white/15 hover:border-[#D9A441] hover:text-[#D9A441]',
+      bg: 'bg-[#151921] text-[#F5F3EE] border-white/15 hover:border-[#D9A441] hover:text-[#FFE4A1]',
     },
   ];
 
   return (
-    <div className="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 flex flex-col items-end gap-3">
+    <div className="hidden md:flex fixed bottom-7 right-7 z-40 flex-col items-end gap-3">
       <AnimatePresence>
         {open && (
           <div className="flex flex-col items-end gap-2.5 mb-1">
@@ -51,17 +51,17 @@ export default function FloatingContact() {
                   href={action.href}
                   target={action.external ? '_blank' : undefined}
                   rel={action.external ? 'noopener noreferrer' : undefined}
-                  initial={{ opacity: 0, y: 14, scale: 0.85 }}
+                  initial={{ opacity: 0, y: 12, scale: 0.88 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 10, scale: 0.85 }}
+                  exit={{ opacity: 0, y: 8, scale: 0.88 }}
                   transition={{
                     delay: (actions.length - 1 - idx) * 0.04,
-                    duration: 0.24,
+                    duration: 0.22,
                   }}
                   className="group flex items-center gap-2.5 focus:outline-none"
                   aria-label={action.label}
                 >
-                  <span className="rounded-full border border-white/10 bg-[#0B0E13]/92 px-3 py-1.5 text-[11px] font-medium text-[#F5F3EE] shadow-lg backdrop-blur-md">
+                  <span className="rounded-full border border-white/10 bg-[#07090C]/92 px-3 py-1.5 text-[11px] font-medium text-[#F5F3EE] shadow-lg backdrop-blur-md">
                     {action.label}
                   </span>
                   <span
@@ -79,7 +79,7 @@ export default function FloatingContact() {
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className={`flex h-14 w-14 items-center justify-center rounded-full border border-[#F5E2B3]/40 bg-[#D9A441] text-[#080A0D] shadow-[0_14px_38px_rgba(217,164,65,0.42)] transition-all duration-300 hover:bg-[#E8BC66] hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5E2B3] ${
+        className={`flex h-14 w-14 items-center justify-center rounded-full border border-[#FFE4A1]/40 bg-[#D9A441] text-[#07090C] shadow-[0_14px_38px_rgba(217,164,65,0.42)] transition-all duration-300 hover:bg-[#FFE4A1] hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFE4A1] ${
           !open ? 'fab-pulse' : ''
         }`}
         aria-label={open ? 'Close quick contact menu' : 'Open quick contact menu'}

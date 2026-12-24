@@ -62,7 +62,7 @@ export default function ImageLightbox({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.28 }}
-          className="fixed inset-0 z-[85] flex flex-col bg-[#080A0D]/96 backdrop-blur-2xl"
+          className="fixed inset-0 z-[85] flex flex-col bg-[#07090C]/96 backdrop-blur-2xl"
           role="dialog"
           aria-modal="true"
           aria-label={`${bus.title} full screen gallery`}
@@ -138,7 +138,7 @@ export default function ImageLightbox({
           </div>
 
           {/* Caption + Thumbnails + WhatsApp CTA */}
-          <div className="border-t border-white/[0.08] bg-[#0B0E13]/95 px-4 sm:px-8 py-4">
+          <div className="border-t border-white/[0.08] bg-[#101318]/95 px-4 sm:px-8 py-4 safe-pb">
             <div className="mx-auto flex max-w-5xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs sm:text-sm text-[#9CA3AF] max-w-xl">
                 {bus.description}

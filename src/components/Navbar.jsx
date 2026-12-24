@@ -58,8 +58,8 @@ export default function Navbar({ onNavigate }) {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
-            ? 'bg-[#080A0D]/80 backdrop-blur-xl border-b border-white/[0.08] py-3.5 shadow-[0_12px_40px_rgba(0,0,0,0.45)]'
-            : 'bg-gradient-to-b from-[#080A0D]/75 to-transparent py-5 border-b border-transparent'
+            ? 'bg-[#07090C]/85 backdrop-blur-xl border-b border-white/[0.08] py-3 shadow-[0_12px_40px_rgba(0,0,0,0.45)]'
+            : 'bg-gradient-to-b from-[#07090C]/80 to-transparent py-4 sm:py-5 border-b border-transparent'
         }`}
       >
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
@@ -146,7 +146,7 @@ export default function Navbar({ onNavigate }) {
               href={getWhatsAppUrl(BUSINESS.messages.sellBus)}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#D9A441] px-4 py-2 text-[11px] font-semibold tracking-[0.14em] uppercase text-[#080A0D] transition-all duration-300 hover:bg-[#E8BC66] hover:shadow-[0_6px_24px_rgba(217,164,65,0.38)]"
+              className="hidden sm:inline-flex min-h-[40px] items-center gap-2 rounded-full bg-[#D9A441] px-4 py-2 text-[11px] font-semibold tracking-[0.14em] uppercase text-[#07090C] transition-all duration-300 hover:bg-[#FFE4A1]"
             >
               <WhatsAppIcon className="h-3.5 w-3.5" />
               <span>Sell Your Bus</span>

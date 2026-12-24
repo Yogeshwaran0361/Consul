@@ -1,7 +1,8 @@
 import { Phone, ArrowUpRight } from 'lucide-react';
 import { BUSINESS, getWhatsAppUrl } from '../config/business';
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from './Icons';
-import MagneticButton from './MagneticButton';
+import GoldenSparkleText from './motion/GoldenSparkleText';
+import TypewriterText from './motion/TypewriterText';
 
 export default function ContactSection() {
   const channels = [
@@ -22,7 +23,7 @@ export default function ContactSection() {
       primary: true,
     },
     {
-      label: 'Visit Instagram',
+      label: 'Instagram',
       sub: BUSINESS.instagramHandle,
       href: BUSINESS.instagramUrl,
       external: true,
@@ -30,7 +31,7 @@ export default function ContactSection() {
       primary: false,
     },
     {
-      label: 'Visit Facebook',
+      label: 'Facebook',
       sub: 'Official Page',
       href: BUSINESS.facebookUrl,
       external: true,
@@ -42,96 +43,79 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-[#080A0D] py-24 sm:py-32"
+      className="relative overflow-x-clip bg-[#07090C] py-20 sm:py-28 lg:py-32"
     >
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D9A441]/35 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D9A441]/30 to-transparent"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute left-1/2 bottom-[-180px] h-[540px] w-[760px] -translate-x-1/2 rounded-full bg-[#D9A441]/[0.1] blur-[150px]"
+        className="pointer-events-none absolute left-1/2 bottom-[-140px] h-[460px] w-[680px] -translate-x-1/2 rounded-full bg-[#D9A441]/[0.09] blur-[150px]"
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-4xl text-center">
-          <p className="text-[11px] font-semibold tracking-[0.28em] text-[#D9A441] uppercase">
-            Get In Touch
-          </p>
-          <h2 className="mt-4 font-display font-bold uppercase tracking-[-0.03em] leading-[0.98] text-[clamp(2.25rem,5.4vw,4.7rem)] text-[#F5F3EE]">
-            Let&apos;s Find The Right{' '}
-            <span className="text-gold-gradient block sm:inline">
-              Destination For Your Bus.
-            </span>
-          </h2>
-          <p className="mx-auto mt-6 max-w-xl text-base sm:text-lg text-[#9CA3AF]">
-            Looking to sell your bus or find your next vehicle? Let&apos;s
-            connect and take the next step together.
-          </p>
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 text-center">
+        <p className="text-[11px] font-semibold tracking-[0.28em] text-[#D9A441] uppercase">
+          Direct Contact
+        </p>
 
-          {/* Prominent Clickable Phone Display */}
-          <div className="mt-10">
-            <a
-              href={BUSINESS.telHref}
-              className="group inline-flex flex-col items-center gap-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441] rounded-2xl px-4 py-2"
-            >
-              <span className="text-[10px] font-semibold tracking-[0.3em] text-[#9CA3AF] uppercase">
-                Direct Consultation Line
-              </span>
-              <span className="font-display text-[clamp(2rem,4.5vw,3.4rem)] font-bold tracking-[0.02em] text-[#F5F3EE] tabular-nums transition-colors group-hover:text-[#D9A441]">
-                {BUSINESS.mobileDisplay}
-              </span>
-            </a>
-          </div>
+        <h2 className="mt-4 font-display font-bold uppercase tracking-[-0.03em] leading-[0.98] text-[clamp(2.2rem,5.4vw,4.8rem)] text-[#F5F3EE]">
+          <span className="block">Every Bus.</span>
+          <GoldenSparkleText text="A New Journey." mode="entrance" />
+        </h2>
+
+        <p className="mt-5 text-[15px] sm:text-lg text-[#A5A5A5]">
+          <TypewriterText
+            text="Your next opportunity starts here."
+            speed={38}
+          />
+        </p>
+
+        <div className="mt-8">
+          <a
+            href={BUSINESS.telHref}
+            className="inline-block font-display text-[clamp(1.9rem,4.8vw,3.4rem)] font-bold tracking-[0.02em] text-[#F5F3EE] tabular-nums transition-colors hover:text-[#FFE4A1]"
+          >
+            {BUSINESS.mobileDisplay}
+          </a>
         </div>
 
-        {/* 4 Direct Action Buttons */}
-        <div className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
           {channels.map((ch) => {
             const Icon = ch.icon;
             return (
-              <MagneticButton
+              <a
                 key={ch.label}
-                as="a"
                 href={ch.href}
                 target={ch.external ? '_blank' : undefined}
                 rel={ch.external ? 'noopener noreferrer' : undefined}
-                strength={0.14}
-                className={`group flex flex-col justify-between gap-6 rounded-2xl border p-6 text-left transition-all duration-300 ${
+                className={`group flex min-h-[68px] items-center justify-between gap-3 rounded-2xl border px-5 py-4 text-left transition-all duration-300 ${
                   ch.primary
-                    ? 'border-[#D9A441] bg-[#D9A441] text-[#080A0D] hover:bg-[#E8BC66] hover:shadow-[0_18px_48px_rgba(217,164,65,0.34)]'
-                    : 'border-white/12 bg-[#11151B]/85 text-[#F5F3EE] hover:border-[#D9A441]/55 hover:bg-[#161B23]'
+                    ? 'border-[#D9A441] bg-[#D9A441] text-[#07090C] hover:bg-[#FFE4A1]'
+                    : 'border-white/12 bg-[#101318] text-[#F5F3EE] hover:border-[#D9A441]/55'
                 }`}
               >
-                <div className="flex items-center justify-between">
-                  <div
-                    className={`flex h-11 w-11 items-center justify-center rounded-xl ${
-                      ch.primary
-                        ? 'bg-[#080A0D]/15 text-[#080A0D]'
-                        : 'border border-[#D9A441]/30 bg-[#D9A441]/10 text-[#D9A441]'
-                    }`}
-                  >
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <ArrowUpRight
-                    className={`h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
-                      ch.primary ? 'text-[#080A0D]' : 'text-[#9CA3AF] group-hover:text-[#D9A441]'
+                <div className="flex items-center gap-3 min-w-0">
+                  <Icon
+                    className={`h-5 w-5 shrink-0 ${
+                      ch.primary ? 'text-[#07090C]' : 'text-[#D9A441]'
                     }`}
                   />
+                  <div className="min-w-0">
+                    <p className="font-display text-sm font-bold leading-tight">
+                      {ch.label}
+                    </p>
+                    <p
+                      className={`truncate text-[11px] tabular-nums ${
+                        ch.primary ? 'text-[#07090C]/75' : 'text-[#A5A5A5]'
+                      }`}
+                    >
+                      {ch.sub}
+                    </p>
+                  </div>
                 </div>
-                <div className="min-w-0">
-                  <p className="font-display text-lg font-bold leading-tight">
-                    {ch.label}
-                  </p>
-                  <p
-                    className={`mt-1 truncate text-xs tabular-nums ${
-                      ch.primary ? 'text-[#080A0D]/80 font-medium' : 'text-[#9CA3AF]'
-                    }`}
-                  >
-                    {ch.sub}
-                  </p>
-                </div>
-              </MagneticButton>
+                <ArrowUpRight className="h-4 w-4 shrink-0 opacity-70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
             );
           })}
         </div>
