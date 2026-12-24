@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #080A0D;
+  --color-charcoal: #11151B;
+  --color-surface: #161B23;
+  --color-gold: #D9A441;
+  --color-gold-light: #E8BC66;
+  --color-ivory: #F5F3EE;
+  --color-muted: #9CA3AF;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #080A0D;
+    color: #F5F3EE;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #080A0D;
+    color: #F5F3EE;
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Lenis smooth scroll helpers */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #080A0D;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(217, 164, 65, 0.35);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(217, 164, 65, 0.65);
+}
+
+/* Animated gradient text */
+.text-gold-gradient {
+  background: linear-gradient(120deg, #F5E2B3 0%, #D9A441 48%, #B88024 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Glass surface */
+.glass-panel {
+  background: linear-gradient(145deg, rgba(22, 27, 35, 0.72), rgba(11, 14, 19, 0.82));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(245, 243, 238, 0.08);
+}
+
+/* Animated gold hairline border */
+.gold-hairline {
+  position: relative;
+}
+.gold-hairline::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(217, 164, 65, 0.45), rgba(255, 255, 255, 0.06) 45%, rgba(217, 164, 65, 0.2));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Subtle noise grain overlay */
+.bg-noise {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Perspective road lines in hero */
+@keyframes roadPulse {
+  0% {
+    opacity: 0.18;
+    transform: perspective(520px) rotateX(68deg) translateY(0%);
+  }
+  50% {
+    opacity: 0.46;
+    transform: perspective(520px) rotateX(68deg) translateY(4%);
+  }
+  100% {
+    opacity: 0.18;
+    transform: perspective(520px) rotateX(68deg) translateY(0%);
+  }
+}
+
+.road-beam {
+  animation: roadPulse 7s ease-in-out infinite;
+}
+
+/* Light sweep shimmer */
+@keyframes lightSweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.sheen-sweep::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.09),
+    rgba(217, 164, 65, 0.14),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+  z-index: 15;
+}
+
+.sheen-sweep:hover::before {
+  animation: lightSweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle floating button ring pulse */
+@keyframes gentlePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(217, 164, 65, 0.38);
+  }
+  50% {
+    box-shadow: 0 0 0 14px rgba(217, 164, 65, 0);
+  }
+}
+.fab-pulse {
+  animation: gentlePulse 3.2s ease-in-out infinite;
+}
+
+/* Hide scrollbars inside horizontal snap rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .road-beam,
+  .fab-pulse {
+    animation: none !important;
+  }
+}
