@@ -6,7 +6,7 @@ export default function Footer({ onNavigate }) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/[0.08] bg-[#050608] pt-14 pb-24 md:pb-8">
+    <footer className="relative overflow-hidden border-t border-white/[0.08] bg-[#050608] pt-14 pb-8">
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="md:col-span-5">

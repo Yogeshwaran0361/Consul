@@ -23,7 +23,6 @@ import FaqSection from './components/FaqSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import FloatingContact from './components/FloatingContact';
-import MobileContactBar from './components/MobileContactBar';
 import ImageLightbox from './components/ImageLightbox';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -135,8 +134,7 @@ export default function App() {
           </main>
 
           <Footer onNavigate={handleNavigate} />
-          <FloatingContact />
-          <MobileContactBar hidden={isLightboxOpen} />
+          <FloatingContact hidden={isLightboxOpen} />
 
           <ImageLightbox
             items={lightboxState.items}

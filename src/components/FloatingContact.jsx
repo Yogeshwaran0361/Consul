@@ -4,8 +4,10 @@ import { Phone, X } from 'lucide-react';
 import { BUSINESS, getWhatsAppUrl } from '../config/business';
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from './Icons';
 
-export default function FloatingContact() {
+export default function FloatingContact({ hidden = false }) {
   const [open, setOpen] = useState(false);
+
+  if (hidden) return null;
 
   const actions = [
     {
@@ -39,7 +41,7 @@ export default function FloatingContact() {
   ];
 
   return (
-    <div className="hidden md:flex fixed bottom-7 right-7 z-40 flex-col items-end gap-3">
+    <div className="flex fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 flex-col items-end gap-3 mb-[env(safe-area-inset-bottom,0px)]">
       <AnimatePresence>
         {open && (
           <div className="flex flex-col items-end gap-2.5 mb-1">
