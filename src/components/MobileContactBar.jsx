@@ -6,7 +6,8 @@ import { FacebookIcon, InstagramIcon, WhatsAppIcon } from './Icons';
  * Compact permanent mobile bottom contact bar.
  * Ensures effortless one-thumb contact for WhatsApp, Instagram, and Facebook visitors.
  */
-export default function MobileContactBar() {
+export default function MobileContactBar({ hidden = false }) {
+  if (hidden) return null;
   return (
     <nav
       aria-label="Quick mobile contact bar"

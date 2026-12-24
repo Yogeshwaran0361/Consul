@@ -1,13 +1,27 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Menu, Phone, X, ArrowUpRight } from 'lucide-react';
-import { BUSINESS, NAV_LINKS, getWhatsAppUrl } from '../config/business';
+import { BUSINESS, getWhatsAppUrl } from '../config/business';
+import { useLanguage } from '../context/LanguageContext';
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from './Icons';
 
 export default function Navbar({ onNavigate }) {
+  const { lang, setLang, t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState('home');
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const navItems = [
+    { id: 'home', label: t.nav.home },
+    { id: 'showroom-3d', label: t.nav.showroom3d },
+    { id: 'about', label: t.nav.about },
+    { id: 'services', label: t.nav.services },
+    { id: 'success-stories', label: t.nav.stories },
+    { id: 'sold-buses', label: t.nav.archive },
+    { id: 'how-it-works', label: t.nav.journey },
+    { id: 'faq', label: t.nav.faq },
+    { id: 'contact', label: t.nav.contact },
+  ];
 
   useEffect(() => {
     const onScroll = () => {
@@ -19,7 +33,7 @@ export default function Navbar({ onNavigate }) {
   }, []);
 
   useEffect(() => {
-    const ids = NAV_LINKS.map((l) => l.id);
+    const ids = navItems.map((l) => l.id);
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
@@ -100,17 +114,17 @@ export default function Navbar({ onNavigate }) {
 
           {/* Desktop Navigation */}
           <nav
-            className="hidden xl:flex items-center gap-7"
+            className="hidden xl:flex items-center gap-4 2xl:gap-6"
             aria-label="Primary navigation"
           >
-            {NAV_LINKS.map((link) => {
+            {navItems.map((link) => {
               const isActive = activeId === link.id;
               return (
                 <a
                   key={link.id}
                   href={`#${link.id}`}
                   onClick={(e) => handleLinkClick(e, link.id)}
-                  className={`relative py-1 text-[12px] font-medium tracking-[0.12em] uppercase transition-colors duration-300 ${
+                  className={`relative whitespace-nowrap py-1 text-[11px] font-medium tracking-[0.1em] uppercase transition-colors duration-300 ${
                     isActive
                       ? 'text-[#F5F3EE]'
                       : 'text-[#9CA3AF] hover:text-[#F5F3EE]'
@@ -130,7 +144,39 @@ export default function Navbar({ onNavigate }) {
           </nav>
 
           {/* Right Actions */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-2.5">
+            {/* Compact EN | தமிழ் Language Switcher */}
+            <div
+              className="flex items-center rounded-full border border-white/15 bg-[#101318]/85 p-0.5 text-[10px] font-semibold"
+              role="group"
+              aria-label="Language switcher"
+            >
+              <button
+                type="button"
+                onClick={() => setLang('en')}
+                className={`rounded-full px-2.5 py-1 transition-colors ${
+                  lang === 'en'
+                    ? 'bg-[#D9A441] text-[#07090C]'
+                    : 'text-[#A5A5A5] hover:text-[#F5F3EE]'
+                }`}
+                aria-pressed={lang === 'en'}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang('ta')}
+                className={`rounded-full px-2.5 py-1 transition-colors ${
+                  lang === 'ta'
+                    ? 'bg-[#D9A441] text-[#07090C]'
+                    : 'text-[#A5A5A5] hover:text-[#F5F3EE]'
+                }`}
+                aria-pressed={lang === 'ta'}
+              >
+                த
+              </button>
+            </div>
+
             <a
               href={BUSINESS.telHref}
               className="hidden md:flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-2 text-xs font-medium text-[#F5F3EE] transition-colors hover:border-[#D9A441]/50 hover:text-[#D9A441]"
@@ -149,7 +195,7 @@ export default function Navbar({ onNavigate }) {
               className="hidden sm:inline-flex min-h-[40px] items-center gap-2 rounded-full bg-[#D9A441] px-4 py-2 text-[11px] font-semibold tracking-[0.14em] uppercase text-[#07090C] transition-all duration-300 hover:bg-[#FFE4A1]"
             >
               <WhatsAppIcon className="h-3.5 w-3.5" />
-              <span>Sell Your Bus</span>
+              <span>{t.nav.sellCta}</span>
             </a>
 
             <button
@@ -199,7 +245,7 @@ export default function Navbar({ onNavigate }) {
 
             <nav className="flex-1 overflow-y-auto px-6 sm:px-10 py-8 flex flex-col justify-between gap-8">
               <div className="flex flex-col divide-y divide-white/[0.06]">
-                {NAV_LINKS.map((link, idx) => (
+                {navItems.map((link, idx) => (
                   <motion.a
                     key={link.id}
                     href={`#${link.id}`}

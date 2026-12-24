@@ -9,8 +9,8 @@
   --color-ivory: #F5F3EE;
   --color-muted: #A5A5A5;
 
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Noto Sans Tamil", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", "Noto Sans Tamil", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -72,6 +72,23 @@ html.lenis body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* Signature oversized outlined typography */
+.text-outline-gold {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(217, 164, 65, 0.58);
+}
+
+.text-outline-ivory {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(245, 243, 238, 0.34);
+}
+
+/* Hide custom cursor whenever full-screen lightbox is open */
+body.lightbox-open .custom-cursor-root {
+  opacity: 0 !important;
+  visibility: hidden !important;
 }
 
 /* ===================================================
@@ -170,7 +187,7 @@ html.lenis body {
   animation: gstParticleDrift 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Typewriter idle cursor blink */
+/* Typewriter idle cursor blink & leading golden character glow */
 @keyframes twBlink {
   0%, 49% {
     opacity: 1;
@@ -182,6 +199,14 @@ html.lenis body {
 
 .tw-cursor-idle {
   animation: twBlink 1.05s step-end infinite;
+}
+
+.tw-gold-dark {
+  text-shadow: 0 0 12px rgba(255, 228, 161, 0.52);
+}
+
+.tw-gold-ivory {
+  text-shadow: 0 0 10px rgba(217, 164, 65, 0.3);
 }
 
 /* Subtle Ken Burns slow photographic zoom on Hero */

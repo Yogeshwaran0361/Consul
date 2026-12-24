@@ -61,7 +61,7 @@ export default function CustomCursor() {
 
   return (
     <div
-      className="fixed top-0 left-0 z-[90] pointer-events-none hidden lg:block transition-opacity duration-300"
+      className="custom-cursor-root fixed top-0 left-0 z-[90] pointer-events-none hidden lg:block transition-opacity duration-300"
       style={{
         opacity: visible ? 1 : 0,
         transform: `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -50%)`,

@@ -19,6 +19,7 @@ export default function ImageLightbox({
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    document.body.classList.add('lightbox-open');
 
     const onKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
@@ -33,6 +34,7 @@ export default function ImageLightbox({
     window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
+      document.body.classList.remove('lightbox-open');
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [isOpen, currentIndex, items, onClose, onSelectIndex]);
@@ -152,7 +154,7 @@ export default function ImageLightbox({
                 className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#D9A441] px-5 py-2.5 text-xs font-bold tracking-[0.12em] uppercase text-[#080A0D] transition-colors hover:bg-[#E8BC66]"
               >
                 <WhatsAppIcon className="h-3.5 w-3.5" />
-                <span>Enquire Similar</span>
+                <span>Enquire About a Similar Bus</span>
               </a>
             </div>
 

@@ -3,10 +3,13 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Plus } from 'lucide-react';
 import { getWhatsAppUrl } from '../config/business';
 import { SERVICES } from '../data/buses';
+import { useLanguage } from '../context/LanguageContext';
 import AnimatedHeading from './motion/AnimatedHeading';
+import TypewriterText from './motion/TypewriterText';
 import { WhatsAppIcon } from './Icons';
 
 export default function ServicesSection() {
+  const { t } = useLanguage();
   const [openIdx, setOpenIdx] = useState(0);
 
   return (
@@ -23,15 +26,19 @@ export default function ServicesSection() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-[11px] font-semibold tracking-[0.28em] text-[#D9A441] uppercase">
-              Consultancy Services
+              {t.services.eyebrow}
             </p>
             <AnimatedHeading className="mt-3 font-display font-bold uppercase tracking-[-0.025em] leading-[1.0] text-[clamp(2rem,4.4vw,3.5rem)] text-[#F5F3EE]">
-              Focused Support,{' '}
-              <span className="text-gold-gradient">End To End.</span>
+              {t.services.heading}{' '}
+              <span className="text-gold-gradient">{t.services.headingGold}</span>
             </AnimatedHeading>
           </div>
           <p className="max-w-sm text-[15px] text-[#A5A5A5]">
-            Tap any service to view details and message us directly on WhatsApp.
+            <TypewriterText
+              mode="scrub"
+              text="Tap any service to view details and message us directly on WhatsApp."
+              hideCursorOnDone
+            />
           </p>
         </div>
 
@@ -104,8 +111,13 @@ export default function ServicesSection() {
                       className="overflow-hidden"
                     >
                       <div className="pl-9 sm:pl-16 pb-7 pr-2 space-y-5">
-                        <p className="max-w-2xl text-[15px] leading-relaxed text-[#F5F3EE]/82">
-                          {service.details}
+                        <p className="max-w-2xl text-[15px] leading-relaxed text-[#F5F3EE]/85">
+                          <TypewriterText
+                            mode="auto"
+                            text={service.details}
+                            speed={28}
+                            startDelay={80}
+                          />
                         </p>
                         <a
                           href={getWhatsAppUrl(service.ctaMessage)}
@@ -114,7 +126,7 @@ export default function ServicesSection() {
                           className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#D9A441]/50 bg-[#D9A441]/10 px-5 py-2.5 text-xs font-semibold tracking-[0.14em] uppercase text-[#FFE4A1] transition-all duration-300 hover:bg-[#D9A441] hover:text-[#07090C]"
                         >
                           <WhatsAppIcon className="h-3.5 w-3.5" />
-                          <span>Enquire on WhatsApp</span>
+                          <span>{t.services.cta}</span>
                           <ArrowUpRight className="h-3.5 w-3.5" />
                         </a>
                       </div>

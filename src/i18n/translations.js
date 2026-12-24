@@ -1,0 +1,206 @@
+export const TRANSLATIONS = {
+  en: {
+    nav: {
+      home: 'Home',
+      showroom3d: '3D Experience',
+      about: 'About',
+      services: 'Services',
+      stories: 'Success Stories',
+      archive: 'Sold Buses',
+      journey: 'How It Works',
+      faq: 'FAQ',
+      contact: 'Contact',
+      sellCta: 'Sell Your Bus',
+    },
+    hero: {
+      eyebrow: 'The Journey Begins.',
+      line1: 'YOUR BUS.',
+      line2Words: ['THE', 'RIGHT', 'BUYER.'],
+      line3: 'THE BEST PRICE.',
+      typewriter: 'Every bus deserves the right destination.',
+      subtitle:
+        'Professional used bus buying, selling and consultancy across Tamil Nadu. Direct communication, authentic handovers.',
+      ctaPrimary: 'Sell Your Bus',
+      ctaSecondary: 'Explore in 3D',
+      conceptualNote: 'Conceptual 3D coach representation',
+    },
+    about: {
+      eyebrow: 'Editorial Introduction',
+      headingTop: 'More than a sale.',
+      headingBottom: 'A better way forward.',
+      manifesto:
+        'Every bus carries years of service and deserves the right next owner. We help sellers present their vehicles clearly, connect with genuine buyers, and move through every transaction with confidence.',
+      typewriter: 'Connecting owners with the right buyers.',
+    },
+    services: {
+      eyebrow: 'Consultancy Services',
+      heading: 'Focused Support,',
+      headingGold: 'End To End.',
+      cta: 'Enquire on WhatsApp',
+    },
+    journey: {
+      eyebrow: 'The Journey Road',
+      heading: 'Selling Your Bus,',
+      headingGold: 'Simplified.',
+    },
+    faq: {
+      eyebrow: 'Frequently Asked Questions',
+      heading: 'Clear Answers,',
+      headingGold: 'No Guesswork.',
+      items: [
+        {
+          q: 'How can I sell my used bus?',
+          a: 'Simply call or message us on WhatsApp (+91 95979 77336) with clear photos and basic vehicle details. We guide you through the next steps and connect you with genuinely interested buyers.',
+        },
+        {
+          q: 'What information should I provide?',
+          a: 'Share the bus manufacturer, model, registration year, seating or category details, overall condition, expected price, and recent exterior and interior photographs.',
+        },
+        {
+          q: 'Can you help me find a suitable buyer?',
+          a: 'Yes. Presenting your bus clearly allows us to introduce your vehicle directly to interested buyers searching for that bus category.',
+        },
+        {
+          q: 'Can you help me identify a used bus to buy?',
+          a: 'Yes. Share your preferred bus type, approximate budget, and any manufacturer preference on WhatsApp so we can discuss suitable options with you.',
+        },
+        {
+          q: 'Are the previously sold buses in the gallery still available?',
+          a: 'No. Every photograph in the Success Stories and Sold Buses Archive represents a completed handover from our past work. Message us to check current opportunities.',
+        },
+        {
+          q: 'How can I contact the consultancy?',
+          a: 'You can reach us directly by Phone (+91 95979 77336), WhatsApp, Instagram (@srisabaribusconsultingkkdipdkt), or our official Facebook page.',
+        },
+      ],
+    },
+    enquiry: {
+      eyebrow: 'Consultation Preparation',
+      heading: 'Prepare Your',
+      headingGold: 'WhatsApp Enquiry.',
+      note: 'Nothing is saved online and no fictional pricing is calculated. Clicking send opens WhatsApp with your structured details ready to review.',
+      sellTab: 'Sell My Bus',
+      buyTab: 'Buy a Bus',
+      submit: 'Send via WhatsApp',
+    },
+    contact: {
+      eyebrow: 'Direct Contact',
+      headingTop: 'Your Next Journey',
+      headingGold: 'Starts Here.',
+      typewriter: 'Real buses. Real people. Real journeys.',
+      call: 'Call Now',
+      whatsapp: 'WhatsApp Us',
+      instagram: 'Instagram',
+      facebook: 'Facebook',
+    },
+    common: {
+      previouslySold: 'Previously Sold',
+      viewAll: 'View All Sold Buses',
+      showLess: 'Show Curated Six',
+      enquireSimilar: 'Enquire About a Similar Bus',
+      conceptualLabel: 'Conceptual model customization',
+    },
+  },
+  ta: {
+    nav: {
+      home: 'முகப்பு',
+      showroom3d: '3D அனுபவம்',
+      about: 'எங்களை பற்றி',
+      services: 'சேவைகள்',
+      stories: 'வெற்றிக் கதைகள்',
+      archive: 'விற்கப்பட்ட பேருந்துகள்',
+      journey: 'செயல்முறை',
+      faq: 'கேள்விகள்',
+      contact: 'தொடர்பு',
+      sellCta: 'பேருந்து விற்க',
+    },
+    hero: {
+      eyebrow: 'பயணம் தொடங்குகிறது.',
+      line1: 'உங்கள் பேருந்து.',
+      line2Words: ['சரியான', 'வாங்குபவர்.'],
+      line3: 'சிறந்த விலை.',
+      typewriter: 'ஒவ்வொரு பேருந்துக்கும் சரியான இலக்கு உண்டு.',
+      subtitle:
+        'தமிழ்நாடு முழுவதும் நம்பகமான பழைய பேருந்து வாங்குதல், விற்பனை மற்றும் ஆலோசனை சேவைகள்.',
+      ctaPrimary: 'பேருந்து விற்க',
+      ctaSecondary: '3D-இல் பார்க்க',
+      conceptualNote: 'மாதிரி 3D பேருந்து காட்சி',
+    },
+    about: {
+      eyebrow: 'ஆலோசனை அறிமுகம்',
+      headingTop: 'விற்பனை மட்டும் அல்ல.',
+      headingBottom: 'ஒரு சிறந்த முன்னோக்கு.',
+      manifesto:
+        'ஒவ்வொரு பேருந்தும் பல ஆண்டு உழைப்பின் அடையாளம். உரிமையாளர்களை சரியான வாங்குபவர்களுடன் நேரடியாக இணைத்து, தெளிவான வழிகாட்டுதலுடன் பரிவர்த்தனையை நிறைவேற்ற உதவுகிறோம்.',
+      typewriter: 'உரிமையாளர்களையும் சரியான வாங்குபவர்களையும் இணைக்கிறோம்.',
+    },
+    services: {
+      eyebrow: 'ஆலோசனை சேவைகள்',
+      heading: 'முழுமையான',
+      headingGold: 'ஆலோசனை ஆதரவு.',
+      cta: 'WhatsApp-இல் கேட்க',
+    },
+    journey: {
+      eyebrow: 'பயண பாதை',
+      heading: 'பேருந்து விற்பனை,',
+      headingGold: 'எளிமையாக.',
+    },
+    faq: {
+      eyebrow: 'அடிக்கடி கேட்கப்படும் கேள்விகள்',
+      heading: 'தெளிவான',
+      headingGold: 'பதில்கள்.',
+      items: [
+        {
+          q: 'எனது பழைய பேருந்தை எவ்வாறு விற்பனை செய்யலாம்?',
+          a: 'எங்களை தொலைபேசி அல்லது WhatsApp (+91 95979 77336) மூலம் தொடர்பு கொண்டு பேருந்தின் புகைப்படங்கள் மற்றும் விவரங்களை அனுப்பவும். அடுத்த கட்ட வழிகாட்டுதல் வழங்கப்படும்.',
+        },
+        {
+          q: 'என்னென்ன விவரங்களை பகிர வேண்டும்?',
+          a: 'பேருந்தின் நிறுவனம், மாடல், பதிவு ஆண்டு, வகை, தற்போதைய நிலை, எதிர்பார்க்கும் விலை மற்றும் தெளிவான புகைப்படங்களை பகிரவும்.',
+        },
+        {
+          q: 'சரியான வாங்குபவரை கண்டறிய உதவுவீர்களா?',
+          a: 'ஆம். உங்கள் பேருந்து விவரங்களை ஆர்வமுள்ள வாங்குபவர்களுடன் நேரடியாக இணைக்க உதவுகிறோம்.',
+        },
+        {
+          q: 'வாங்க வேண்டிய பழைய பேருந்தை தேட உதவுவீர்களா?',
+          a: 'ஆம். உங்கள் பட்ஜெட் மற்றும் விரும்பும் பேருந்து வகையை WhatsApp-இல் பகிர்ந்தால், பொருத்தமான வாய்ப்புகளை குறித்து ஆலோசனை வழங்கப்படும்.',
+        },
+        {
+          q: 'தளத்தில் உள்ள விற்கப்பட்ட பேருந்துகள் இன்னும் கிடைக்குமா?',
+          a: 'இல்லை. இவை முன்பு வெற்றிகரமாக நிறைவேற்றப்பட்ட பரிவர்த்தனைகளின் உண்மையான புகைப்படங்கள் ஆகும். தற்போதைய விவரங்களுக்கு தொடர்பு கொள்ளவும்.',
+        },
+        {
+          q: 'ஆலோசனை மையத்தை எவ்வாறு தொடர்பு கொள்வது?',
+          a: 'தொலைபேசி (+91 95979 77336), WhatsApp, Instagram (@srisabaribusconsultingkkdipdkt), மற்றும் Facebook மூலம் நேரடியாக தொடர்பு கொள்ளலாம்.',
+        },
+      ],
+    },
+    enquiry: {
+      eyebrow: 'விசாரணை தயாரிப்பு',
+      heading: 'WhatsApp',
+      headingGold: 'விசாரணை அனுப்புங்கள்.',
+      note: 'எந்த தகவலும் ஆன்லைனில் சேமிக்கப்படாது. பட்டனை அழுத்தியதும் உங்கள் செய்தி WhatsApp-இல் திறக்கும்.',
+      sellTab: 'பேருந்து விற்க',
+      buyTab: 'பேருந்து வாங்க',
+      submit: 'WhatsApp-இல் அனுப்பு',
+    },
+    contact: {
+      eyebrow: 'நேரடி தொடர்பு',
+      headingTop: 'உங்கள் அடுத்த பயணம்',
+      headingGold: 'இங்கே தொடங்குகிறது.',
+      typewriter: 'உண்மையான பேருந்துகள். உண்மையான மனிதர்கள். உண்மையான பயணங்கள்.',
+      call: 'அழைக்க',
+      whatsapp: 'WhatsApp',
+      instagram: 'Instagram',
+      facebook: 'Facebook',
+    },
+    common: {
+      previouslySold: 'முன்பு விற்கப்பட்டது',
+      viewAll: 'அனைத்து பேருந்துகளையும் பார்க்க',
+      showLess: 'முக்கிய 6 மட்டும் காட்டு',
+      enquireSimilar: 'இதே போன்ற பேருந்து பற்றி கேட்க',
+      conceptualLabel: 'மாதிரி நிற மாற்றம்',
+    },
+  },
+};

@@ -2,11 +2,13 @@ import { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { GALLERY_FILTERS, SOLD_BUSES } from '../data/buses';
+import { useLanguage } from '../context/LanguageContext';
 import GoldenSparkleText from './motion/GoldenSparkleText';
 
 const INITIAL_VISIBLE = 6;
 
 export default function SoldBusGallery({ onOpenBus }) {
+  const { t } = useLanguage();
   const [filter, setFilter] = useState('all');
   const [showAll, setShowAll] = useState(false);
 
@@ -47,9 +49,9 @@ export default function SoldBusGallery({ onOpenBus }) {
             </h2>
           </div>
 
-          {/* Compact Horizontally Scrollable Filter Chips */}
+          {/* Filter Chips: Wrap cleanly on desktop, scroll smoothly on narrow phones */}
           <div
-            className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1 -mx-5 px-5 sm:mx-0 sm:px-0"
+            className="no-scrollbar flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto pb-1 pr-2"
             role="tablist"
             aria-label="Filter previously sold buses"
           >
@@ -117,7 +119,7 @@ export default function SoldBusGallery({ onOpenBus }) {
                       className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.05]"
                     />
                     <span className="absolute top-3 left-3 rounded-full bg-[#07090C]/72 px-2.5 py-1 text-[10px] font-semibold tracking-[0.14em] text-[#FFE4A1] uppercase backdrop-blur-md">
-                      {bus.saleStatus}
+                      {t.common.previouslySold}
                     </span>
                   </div>
 
@@ -150,8 +152,8 @@ export default function SoldBusGallery({ onOpenBus }) {
             >
               <span>
                 {showAll
-                  ? 'Show Curated Six'
-                  : `View All Sold Buses (${filtered.length})`}
+                  ? t.common.showLess
+                  : `${t.common.viewAll} (${filtered.length})`}
               </span>
               {showAll ? (
                 <ChevronUp className="h-4 w-4" />

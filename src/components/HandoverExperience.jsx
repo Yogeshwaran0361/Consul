@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, Expand } from 'lucide-react';
 import { HANDOVER_EXPERIENCE_BUSES } from '../data/buses';
 import AnimatedHeading from './motion/AnimatedHeading';
+import TypewriterText from './motion/TypewriterText';
 
 export default function HandoverExperience({ onOpenBus }) {
   const stageRef = useRef(null);
@@ -108,8 +109,11 @@ export default function HandoverExperience({ onOpenBus }) {
             </AnimatedHeading>
           </div>
           <p className="max-w-sm text-[15px] text-[#A5A5A5]">
-            Swipe on mobile or hover on desktop to explore authentic moments from
-            previously completed transfers.
+            <TypewriterText
+              mode="scrub"
+              text="Swipe on mobile or hover on desktop to explore authentic moments from previously completed transfers."
+              hideCursorOnDone
+            />
           </p>
         </div>
 
@@ -193,7 +197,12 @@ export default function HandoverExperience({ onOpenBus }) {
                 {bus.title}
               </h3>
               <p className="mt-3 max-w-md text-[15px] sm:text-base leading-relaxed text-[#A5A5A5]">
-                {bus.description}
+                <TypewriterText
+                  mode="auto"
+                  text={bus.description}
+                  speed={34}
+                  startDelay={100}
+                />
               </p>
               {bus.registration && (
                 <p className="mt-3 text-xs font-semibold tracking-[0.14em] text-[#F5F3EE]/80 uppercase tabular-nums">

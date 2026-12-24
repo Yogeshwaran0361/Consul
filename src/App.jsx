@@ -4,18 +4,22 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { MotionConfig } from 'motion/react';
 import { SOLD_BUSES } from './data/buses';
+import { LanguageProvider } from './context/LanguageContext';
 import LoadingScreen from './components/LoadingScreen';
 import ScrollProgress from './components/ScrollProgress';
 import CustomCursor from './components/CustomCursor';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import BusShowroom from './components/BusShowroom';
 import AboutSection from './components/AboutSection';
+import DestinationBanner from './components/DestinationBanner';
 import ServicesSection from './components/ServicesSection';
 import HandoverExperience from './components/HandoverExperience';
 import SuccessStories from './components/SuccessStories';
 import SoldBusGallery from './components/SoldBusGallery';
 import JourneyTimeline from './components/JourneyTimeline';
 import EnquirySection from './components/EnquirySection';
+import FaqSection from './components/FaqSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import FloatingContact from './components/FloatingContact';
@@ -31,12 +35,14 @@ export default function App() {
     index: null,
   });
 
-  // Use Lenis ONLY on fine-pointer desktop screens so mobile keeps silky native touch scrolling
+  // Desktop-only Lenis so phones keep native touch scrolling at full speed
   useEffect(() => {
     const prefersReduced = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches;
-    const isDesktop = window.matchMedia('(min-width: 1024px) and (pointer: fine)').matches;
+    const isDesktop = window.matchMedia(
+      '(min-width: 1024px) and (pointer: fine)'
+    ).matches;
     if (prefersReduced || !isDesktop) return;
 
     const lenis = new Lenis({
@@ -60,11 +66,10 @@ export default function App() {
     };
   }, []);
 
-  // Refresh ScrollTrigger once window resources/images settle
   useEffect(() => {
     const onLoad = () => ScrollTrigger.refresh();
     window.addEventListener('load', onLoad, { once: true });
-    const t = window.setTimeout(() => ScrollTrigger.refresh(), 500);
+    const t = window.setTimeout(() => ScrollTrigger.refresh(), 550);
     return () => {
       window.removeEventListener('load', onLoad);
       window.clearTimeout(t);
@@ -95,45 +100,54 @@ export default function App() {
   }, []);
 
   const handleLoaderDone = useCallback(() => {
-    window.setTimeout(() => ScrollTrigger.refresh(), 140);
+    window.setTimeout(() => ScrollTrigger.refresh(), 160);
   }, []);
 
+  const isLightboxOpen = lightboxState.index !== null;
+
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#07090C] text-[#F5F3EE]">
-        <LoadingScreen onDone={handleLoaderDone} />
-        <ScrollProgress />
-        <CustomCursor />
-        <Navbar onNavigate={handleNavigate} />
+    <LanguageProvider>
+      <MotionConfig reducedMotion="user">
+        <div className="relative min-h-screen bg-[#07090C] text-[#F5F3EE]">
+          <LoadingScreen onDone={handleLoaderDone} />
+          <ScrollProgress />
+          <CustomCursor />
+          <Navbar onNavigate={handleNavigate} />
 
-        <main>
-          <Hero
-            onExploreStories={() => handleNavigate('success-stories')}
-            onOpenBus={(bus) => handleOpenBus(bus, SOLD_BUSES)}
+          <main>
+            <Hero
+              onExploreStories={() => handleNavigate('showroom-3d')}
+              onOpenBus={(bus) => handleOpenBus(bus, SOLD_BUSES)}
+            />
+            <BusShowroom />
+            <AboutSection onOpenBus={(bus) => handleOpenBus(bus, SOLD_BUSES)} />
+            <DestinationBanner
+              onOpenBus={(bus) => handleOpenBus(bus, SOLD_BUSES)}
+            />
+            <ServicesSection />
+            <HandoverExperience onOpenBus={handleOpenBus} />
+            <SuccessStories onOpenBus={handleOpenBus} />
+            <SoldBusGallery onOpenBus={handleOpenBus} />
+            <JourneyTimeline />
+            <EnquirySection />
+            <FaqSection />
+            <ContactSection />
+          </main>
+
+          <Footer onNavigate={handleNavigate} />
+          <FloatingContact />
+          <MobileContactBar hidden={isLightboxOpen} />
+
+          <ImageLightbox
+            items={lightboxState.items}
+            currentIndex={lightboxState.index}
+            onClose={handleCloseLightbox}
+            onSelectIndex={(idx) =>
+              setLightboxState((prev) => ({ ...prev, index: idx }))
+            }
           />
-          <AboutSection onOpenBus={(bus) => handleOpenBus(bus, SOLD_BUSES)} />
-          <ServicesSection />
-          <HandoverExperience onOpenBus={handleOpenBus} />
-          <SuccessStories onOpenBus={handleOpenBus} />
-          <SoldBusGallery onOpenBus={handleOpenBus} />
-          <JourneyTimeline />
-          <EnquirySection />
-          <ContactSection />
-        </main>
-
-        <Footer onNavigate={handleNavigate} />
-        <FloatingContact />
-        <MobileContactBar />
-
-        <ImageLightbox
-          items={lightboxState.items}
-          currentIndex={lightboxState.index}
-          onClose={handleCloseLightbox}
-          onSelectIndex={(idx) =>
-            setLightboxState((prev) => ({ ...prev, index: idx }))
-          }
-        />
-      </div>
-    </MotionConfig>
+        </div>
+      </MotionConfig>
+    </LanguageProvider>
   );
 }

@@ -7,6 +7,8 @@ import {
   getWhatsAppUrl,
   BUSINESS,
 } from '../config/business';
+import { useLanguage } from '../context/LanguageContext';
+import TypewriterText from './motion/TypewriterText';
 import { WhatsAppIcon } from './Icons';
 
 const INITIAL_SELL = {
@@ -61,6 +63,7 @@ const inputCls = (hasError) =>
   }`;
 
 export default function EnquirySection() {
+  const { t } = useLanguage();
   const [mode, setMode] = useState('sell');
   const [showOptional, setShowOptional] = useState(false);
   const [sellForm, setSellForm] = useState(INITIAL_SELL);
@@ -144,19 +147,18 @@ export default function EnquirySection() {
       <div className="mx-auto max-w-[920px] px-5 sm:px-8">
         <div className="text-center">
           <p className="text-[11px] font-semibold tracking-[0.28em] text-[#D9A441] uppercase">
-            Quick Enquiry
+            {t.enquiry.eyebrow}
           </p>
           <h2 className="mt-3 font-display font-bold uppercase tracking-[-0.025em] leading-[1.02] text-[clamp(1.9rem,4vw,3.1rem)] text-[#F5F3EE]">
-            Start On{' '}
-            <span className="text-gold-gradient">WhatsApp.</span>
+            {t.enquiry.heading}{' '}
+            <span className="text-gold-gradient">{t.enquiry.headingGold}</span>
           </h2>
           <p className="mx-auto mt-3 max-w-lg text-[15px] text-[#A5A5A5]">
-            Nothing is saved on a server. Clicking send opens WhatsApp with your
-            details pre-filled for{' '}
-            <span className="text-[#F5F3EE] tabular-nums">
-              {BUSINESS.mobileDisplay}
-            </span>
-            .
+            <TypewriterText
+              mode="scrub"
+              text={`${t.enquiry.note} (${BUSINESS.mobileDisplay})`}
+              hideCursorOnDone
+            />
           </p>
         </div>
 
@@ -168,8 +170,8 @@ export default function EnquirySection() {
             aria-label="Enquiry mode"
           >
             {[
-              { id: 'sell', label: 'Sell My Bus' },
-              { id: 'buy', label: 'Buy a Bus' },
+              { id: 'sell', label: t.enquiry.sellTab },
+              { id: 'buy', label: t.enquiry.buyTab },
             ].map((tab) => {
               const active = mode === tab.id;
               return (
@@ -498,7 +500,7 @@ export default function EnquirySection() {
                 className="inline-flex min-h-[48px] w-full sm:w-auto shrink-0 items-center justify-center gap-2.5 rounded-full bg-[#D9A441] px-8 py-3.5 text-xs font-bold tracking-[0.14em] uppercase text-[#07090C] transition-all duration-300 hover:bg-[#FFE4A1]"
               >
                 <WhatsAppIcon className="h-4 w-4" />
-                <span>Send via WhatsApp</span>
+                <span>{t.enquiry.submit}</span>
                 <ArrowUpRight className="h-4 w-4" />
               </button>
             </div>

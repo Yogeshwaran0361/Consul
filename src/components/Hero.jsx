@@ -5,6 +5,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { BUSINESS, getWhatsAppUrl } from '../config/business';
 import { HERO_SHOWCASE } from '../data/buses';
+import { useLanguage } from '../context/LanguageContext';
 import MagneticButton from './MagneticButton';
 import GoldenSparkleText from './motion/GoldenSparkleText';
 import TypewriterText from './motion/TypewriterText';
@@ -13,6 +14,7 @@ import { WhatsAppIcon } from './Icons';
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Hero({ onExploreStories, onOpenBus }) {
+  const { t } = useLanguage();
   const sectionRef = useRef(null);
   const mediaLayerRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -83,7 +85,7 @@ export default function Hero({ onExploreStories, onOpenBus }) {
     return () => ctx.revert();
   }, []);
 
-  const line2Words = ['THE', 'RIGHT', 'BUYER.'];
+  const line2Words = t.hero.line2Words;
 
   return (
     <section
@@ -165,7 +167,7 @@ export default function Hero({ onExploreStories, onOpenBus }) {
             className="inline-flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.26em] text-[#FFE4A1] uppercase"
           >
             <span className="h-[1px] w-7 bg-[#D9A441]" aria-hidden="true" />
-            <span>Every Bus. A New Journey.</span>
+            <span>{t.hero.eyebrow}</span>
           </motion.p>
 
           {/* 3-Line Choreographed Headline */}
@@ -177,7 +179,7 @@ export default function Hero({ onExploreStories, onOpenBus }) {
               transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
               className="block text-[#F5F3EE]"
             >
-              YOUR BUS.
+              {t.hero.line1}
             </motion.span>
 
             {/* Line 2: Staggered word reveal */}
@@ -202,7 +204,7 @@ export default function Hero({ onExploreStories, onOpenBus }) {
             {/* Line 3: Metallic Gold Letter-by-Letter Sparkle Reveal */}
             <span className="block pt-1">
               <GoldenSparkleText
-                text="THE BEST PRICE."
+                text={t.hero.line3}
                 mode="entrance"
                 immediate
                 delay={0.95}
@@ -212,18 +214,23 @@ export default function Hero({ onExploreStories, onOpenBus }) {
           </h1>
 
           {/* Typewriter Supporting Accent (Zero Layout Shift) */}
-          <div className="mt-5 text-[15px] sm:text-lg text-[#F5F3EE]/88 font-normal">
+          <div className="mt-5 text-[15px] sm:text-lg text-[#F5F3EE]/90 font-normal">
             <TypewriterText
-              text="Every bus deserves the right destination."
-              speed={36}
+              text={t.hero.typewriter}
+              speed={48}
               startDelay={1150}
               immediate
+              hideCursorOnDone
             />
           </div>
 
           <p className="mt-2.5 max-w-lg text-[15px] sm:text-base leading-relaxed text-[#A5A5A5]">
-            Professional used bus buying, selling and consultancy across Tamil
-            Nadu. Connecting authentic vehicles with serious buyers directly.
+            <TypewriterText
+              text={t.hero.subtitle}
+              speed={32}
+              startDelay={1480}
+              immediate
+            />
           </p>
 
           {/* Primary Actions — Immediately Accessible */}
@@ -241,7 +248,7 @@ export default function Hero({ onExploreStories, onOpenBus }) {
               className="group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-[#D9A441] px-7 py-3.5 text-xs sm:text-[13px] font-bold tracking-[0.14em] uppercase text-[#07090C] transition-all duration-300 hover:bg-[#FFE4A1] hover:shadow-[0_12px_36px_rgba(217,164,65,0.36)]"
             >
               <WhatsAppIcon className="h-4 w-4 shrink-0" />
-              <span>Sell Your Bus</span>
+              <span>{t.hero.ctaPrimary}</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </MagneticButton>
 
@@ -251,7 +258,7 @@ export default function Hero({ onExploreStories, onOpenBus }) {
               onClick={onExploreStories}
               className="group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full border border-white/22 bg-[#07090C]/55 px-6 py-3.5 text-xs sm:text-[13px] font-semibold tracking-[0.11em] uppercase text-[#F5F3EE] backdrop-blur-md transition-all duration-300 hover:border-[#D9A441]/65 hover:bg-[#D9A441]/12"
             >
-              <span>Explore Our Stories</span>
+              <span>{t.hero.ctaSecondary}</span>
               <ArrowDown className="h-4 w-4 text-[#D9A441] transition-transform group-hover:translate-y-0.5" />
             </MagneticButton>
           </motion.div>

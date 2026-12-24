@@ -1,13 +1,18 @@
 import { Phone, ArrowUpRight } from 'lucide-react';
 import { BUSINESS, getWhatsAppUrl } from '../config/business';
+import { SOLD_BUSES } from '../data/buses';
+import { useLanguage } from '../context/LanguageContext';
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from './Icons';
 import GoldenSparkleText from './motion/GoldenSparkleText';
 import TypewriterText from './motion/TypewriterText';
 
 export default function ContactSection() {
+  const { t } = useLanguage();
+  const bgBus = SOLD_BUSES.find((b) => b.id === 'nnl-blue') || SOLD_BUSES[0];
+
   const channels = [
     {
-      label: 'Call Now',
+      label: t.contact.call,
       sub: BUSINESS.mobileDisplay,
       href: BUSINESS.telHref,
       external: false,
@@ -15,7 +20,7 @@ export default function ContactSection() {
       primary: false,
     },
     {
-      label: 'WhatsApp Us',
+      label: t.contact.whatsapp,
       sub: 'Direct Chat',
       href: getWhatsAppUrl(BUSINESS.messages.default),
       external: true,
@@ -23,7 +28,7 @@ export default function ContactSection() {
       primary: true,
     },
     {
-      label: 'Instagram',
+      label: t.contact.instagram,
       sub: BUSINESS.instagramHandle,
       href: BUSINESS.instagramUrl,
       external: true,
@@ -31,7 +36,7 @@ export default function ContactSection() {
       primary: false,
     },
     {
-      label: 'Facebook',
+      label: t.contact.facebook,
       sub: 'Official Page',
       href: BUSINESS.facebookUrl,
       external: true,
@@ -43,31 +48,43 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative overflow-x-clip bg-[#07090C] py-20 sm:py-28 lg:py-32"
+      className="relative overflow-hidden bg-[#07090C] py-20 sm:py-28 lg:py-32"
     >
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D9A441]/30 to-transparent"
+      {/* Subtle Authentic Ambient Handover Backdrop + Golden Horizon */}
+      <img
+        src={bgBus.images[0].src}
+        alt=""
         aria-hidden="true"
+        loading="lazy"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-[0.14] blur-sm"
       />
       <div
-        className="pointer-events-none absolute left-1/2 bottom-[-140px] h-[460px] w-[680px] -translate-x-1/2 rounded-full bg-[#D9A441]/[0.09] blur-[150px]"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#07090C] via-[#07090C]/82 to-[#07090C]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#FFE4A1]/45 to-transparent"
+      />
+      <div
+        className="pointer-events-none absolute left-1/2 bottom-[-140px] h-[460px] w-[680px] -translate-x-1/2 rounded-full bg-[#D9A441]/[0.14] blur-[150px]"
         aria-hidden="true"
       />
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 text-center">
         <p className="text-[11px] font-semibold tracking-[0.28em] text-[#D9A441] uppercase">
-          Direct Contact
+          {t.contact.eyebrow}
         </p>
 
-        <h2 className="mt-4 font-display font-bold uppercase tracking-[-0.03em] leading-[0.98] text-[clamp(2.2rem,5.4vw,4.8rem)] text-[#F5F3EE]">
-          <span className="block">Every Bus.</span>
-          <GoldenSparkleText text="A New Journey." mode="entrance" />
+        <h2 className="mt-4 font-display font-bold uppercase tracking-[-0.03em] leading-[0.98] text-[clamp(2.1rem,5.4vw,4.8rem)] text-[#F5F3EE]">
+          <span className="block">{t.contact.headingTop}</span>
+          <GoldenSparkleText text={t.contact.headingGold} mode="entrance" />
         </h2>
 
         <p className="mt-5 text-[15px] sm:text-lg text-[#A5A5A5]">
           <TypewriterText
-            text="Your next opportunity starts here."
-            speed={38}
+            mode="scrub"
+            text={t.contact.typewriter}
           />
         </p>
 
