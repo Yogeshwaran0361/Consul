@@ -4,6 +4,16 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+/** Split text into visual grapheme clusters so English AND Tamil ligatures never break. */
+function splitGraphemes(text) {
+  if (!text) return [];
+  if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+    const seg = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+    return Array.from(seg.segment(text), (s) => s.segment);
+  }
+  return Array.from(text);
+}
+
 /**
  * Reusable metallic champagne-gold typography component.
  * Supports two bidirectional scroll-aware modes:
@@ -140,7 +150,7 @@ export default function GoldenSparkleText({
       <span key={runKey} aria-hidden="true" className="relative z-10 inline">
         {words.map((word, wIdx) => (
           <span key={`${word}-${wIdx}`} className="inline-block whitespace-nowrap">
-            {word.split('').map((ch, cIdx) => {
+            {splitGraphemes(word).map((ch, cIdx) => {
               const charDelay = (delay + runningCharIdx * 0.03).toFixed(3);
               runningCharIdx += 1;
               return (

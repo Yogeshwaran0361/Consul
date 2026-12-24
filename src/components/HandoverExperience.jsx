@@ -2,10 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, Expand } from 'lucide-react';
 import { HANDOVER_EXPERIENCE_BUSES } from '../data/buses';
+import { useLanguage } from '../context/LanguageContext';
 import AnimatedHeading from './motion/AnimatedHeading';
 import TypewriterText from './motion/TypewriterText';
 
 export default function HandoverExperience({ onOpenBus }) {
+  const { t } = useLanguage();
   const stageRef = useRef(null);
   const touchStartX = useRef(null);
   const [selectedIdx, setSelectedIdx] = useState(0);
@@ -101,17 +103,17 @@ export default function HandoverExperience({ onOpenBus }) {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-[11px] font-semibold tracking-[0.28em] text-[#D9A441] uppercase">
-              Interactive Spotlight
+              {t.handover.eyebrow}
             </p>
-            <AnimatedHeading className="mt-3 font-display font-bold uppercase tracking-[-0.025em] leading-[1.0] text-[clamp(2rem,4.4vw,3.6rem)] text-[#F5F3EE]">
-              The Handover{' '}
-              <span className="text-gold-gradient">Experience.</span>
+            <AnimatedHeading className="mt-3 font-display font-bold uppercase tracking-[-0.025em] leading-[1.05] text-[clamp(2rem,4.4vw,3.6rem)] text-[#F5F3EE]">
+              {t.handover.heading}{' '}
+              <span className="text-gold-gradient">{t.handover.headingGold}</span>
             </AnimatedHeading>
           </div>
           <p className="max-w-sm text-[15px] text-[#A5A5A5]">
             <TypewriterText
               mode="scrub"
-              text="Swipe on mobile or hover on desktop to explore authentic moments from previously completed transfers."
+              text={t.handover.subtitle}
               hideCursorOnDone
             />
           </p>
@@ -172,7 +174,7 @@ export default function HandoverExperience({ onOpenBus }) {
                   <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-3">
                     <div>
                       <p className="text-[10px] font-semibold tracking-[0.22em] text-[#D9A441] uppercase">
-                        {bus.category}
+                        {t.categories[bus.category] || bus.category}
                       </p>
                       <h3 className="mt-0.5 font-display text-xl sm:text-2xl font-bold text-[#F5F3EE]">
                         {bus.title}
@@ -191,7 +193,7 @@ export default function HandoverExperience({ onOpenBus }) {
           <div className="lg:col-span-5 flex flex-col gap-6">
             <div>
               <p className="text-[11px] font-semibold tracking-[0.22em] text-[#FFE4A1] uppercase">
-                {bus.storyLabel}
+                {t.storyLabels[bus.storyLabel] || bus.storyLabel}
               </p>
               <h3 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-[#F5F3EE]">
                 {bus.title}
@@ -199,14 +201,14 @@ export default function HandoverExperience({ onOpenBus }) {
               <p className="mt-3 max-w-md text-[15px] sm:text-base leading-relaxed text-[#A5A5A5]">
                 <TypewriterText
                   mode="auto"
-                  text={bus.description}
+                  text={t.busDescriptions[bus.id] || bus.description}
                   speed={34}
                   startDelay={100}
                 />
               </p>
               {bus.registration && (
                 <p className="mt-3 text-xs font-semibold tracking-[0.14em] text-[#F5F3EE]/80 uppercase tabular-nums">
-                  Reg. {bus.registration}
+                  {t.handover.regPrefix} {bus.registration}
                 </p>
               )}
             </div>
@@ -251,7 +253,7 @@ export default function HandoverExperience({ onOpenBus }) {
                     goPrev();
                   }}
                   className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-[#F5F3EE] transition-colors hover:border-[#D9A441] hover:text-[#FFE4A1]"
-                  aria-label="Previous handover"
+                  aria-label={t.handover.prev}
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -262,7 +264,7 @@ export default function HandoverExperience({ onOpenBus }) {
                     goNext();
                   }}
                   className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-[#F5F3EE] transition-colors hover:border-[#D9A441] hover:text-[#FFE4A1]"
-                  aria-label="Next handover"
+                  aria-label={t.handover.next}
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>

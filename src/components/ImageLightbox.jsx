@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { getWhatsAppUrl } from '../config/business';
+import { useLanguage } from '../context/LanguageContext';
 import { WhatsAppIcon } from './Icons';
 
 export default function ImageLightbox({
@@ -10,6 +11,7 @@ export default function ImageLightbox({
   onClose,
   onSelectIndex,
 }) {
+  const { t } = useLanguage();
   const touchStartX = useRef(null);
   const isOpen = currentIndex !== null && items && items[currentIndex];
   const bus = isOpen ? items[currentIndex] : null;
@@ -75,7 +77,7 @@ export default function ImageLightbox({
           <div className="flex items-center justify-between gap-4 border-b border-white/[0.08] px-4 sm:px-8 py-4">
             <div className="min-w-0">
               <p className="text-[10px] font-semibold tracking-[0.22em] text-[#D9A441] uppercase">
-                {bus.saleStatus} &middot; {bus.category}
+                {t.common.previouslySold} &middot; {t.categories[bus.category] || bus.category}
               </p>
               <h3 className="truncate font-display text-lg sm:text-xl font-bold text-[#F5F3EE]">
                 {bus.title}
@@ -143,7 +145,7 @@ export default function ImageLightbox({
           <div className="border-t border-white/[0.08] bg-[#101318]/95 px-4 sm:px-8 py-4 safe-pb">
             <div className="mx-auto flex max-w-5xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs sm:text-sm text-[#9CA3AF] max-w-xl">
-                {bus.description}
+                {t.busDescriptions[bus.id] || bus.description}
               </p>
               <a
                 href={getWhatsAppUrl(
@@ -154,7 +156,7 @@ export default function ImageLightbox({
                 className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#D9A441] px-5 py-2.5 text-xs font-bold tracking-[0.12em] uppercase text-[#080A0D] transition-colors hover:bg-[#E8BC66]"
               >
                 <WhatsAppIcon className="h-3.5 w-3.5" />
-                <span>Enquire About a Similar Bus</span>
+                <span>{t.common.enquireSimilar}</span>
               </a>
             </div>
 

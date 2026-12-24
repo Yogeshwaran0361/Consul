@@ -21,7 +21,7 @@ export default function ContactSection() {
     },
     {
       label: t.contact.whatsapp,
-      sub: 'Direct Chat',
+      sub: t.contact.directChat,
       href: getWhatsAppUrl(BUSINESS.messages.default),
       external: true,
       icon: WhatsAppIcon,
@@ -37,7 +37,7 @@ export default function ContactSection() {
     },
     {
       label: t.contact.facebook,
-      sub: 'Official Page',
+      sub: t.contact.officialPage,
       href: BUSINESS.facebookUrl,
       external: true,
       icon: FacebookIcon,

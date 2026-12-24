@@ -202,12 +202,12 @@ export default function JourneyTimeline() {
                       lit ? 'text-[#F5F3EE]' : 'text-[#F5F3EE]/60'
                     }`}
                   >
-                    {step.title}
+                    {t.journey.steps[idx]?.title || step.title}
                   </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-[#A5A5A5]">
                     <TypewriterText
                       mode="scrub"
-                      text={step.description}
+                      text={t.journey.steps[idx]?.description || step.description}
                       hideCursorOnDone
                     />
                   </p>
@@ -248,12 +248,12 @@ export default function JourneyTimeline() {
                       lit ? 'text-[#F5F3EE]' : 'text-[#F5F3EE]/70'
                     }`}
                   >
-                    {step.title}
+                    {t.journey.steps[idx]?.title || step.title}
                   </h3>
                   <p className="mt-1.5 text-[15px] leading-relaxed text-[#A5A5A5]">
                     <TypewriterText
                       mode="scrub"
-                      text={step.description}
+                      text={t.journey.steps[idx]?.description || step.description}
                       hideCursorOnDone
                     />
                   </p>

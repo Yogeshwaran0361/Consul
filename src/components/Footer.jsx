@@ -1,9 +1,23 @@
 import { Phone } from 'lucide-react';
-import { BUSINESS, NAV_LINKS, getWhatsAppUrl } from '../config/business';
+import { BUSINESS, getWhatsAppUrl } from '../config/business';
+import { useLanguage } from '../context/LanguageContext';
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from './Icons';
 
 export default function Footer({ onNavigate }) {
+  const { t } = useLanguage();
   const year = new Date().getFullYear();
+
+  const navItems = [
+    { id: 'home', label: t.nav.home },
+    { id: 'showroom-3d', label: t.nav.showroom3d },
+    { id: 'about', label: t.nav.about },
+    { id: 'services', label: t.nav.services },
+    { id: 'success-stories', label: t.nav.stories },
+    { id: 'sold-buses', label: t.nav.archive },
+    { id: 'how-it-works', label: t.nav.journey },
+    { id: 'faq', label: t.nav.faq },
+    { id: 'contact', label: t.nav.contact },
+  ];
 
   return (
     <footer className="relative overflow-hidden border-t border-white/[0.08] bg-[#050608] pt-14 pb-8">
@@ -19,8 +33,7 @@ export default function Footer({ onNavigate }) {
               </span>
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#A5A5A5]">
-              Every Bus. A New Journey. Authentic used bus buying, selling and
-              consultancy with direct communication.
+              {t.footer.description}
             </p>
             <div className="mt-5 flex items-center gap-3">
               <a
@@ -55,10 +68,10 @@ export default function Footer({ onNavigate }) {
 
           <div className="md:col-span-4">
             <p className="text-[11px] font-semibold tracking-[0.24em] text-[#D9A441] uppercase">
-              Quick Navigation
+              {t.footer.quickNav}
             </p>
             <ul className="mt-4 grid grid-cols-2 gap-y-2.5 gap-x-6">
-              {NAV_LINKS.map((link) => (
+              {navItems.map((link) => (
                 <li key={link.id}>
                   <a
                     href={`#${link.id}`}
@@ -77,7 +90,7 @@ export default function Footer({ onNavigate }) {
 
           <div className="md:col-span-3">
             <p className="text-[11px] font-semibold tracking-[0.24em] text-[#D9A441] uppercase">
-              Direct Contact
+              {t.footer.directContact}
             </p>
             <a
               href={BUSINESS.telHref}
@@ -90,15 +103,15 @@ export default function Footer({ onNavigate }) {
               {BUSINESS.instagramHandle}
             </p>
             <p className="mt-1.5 text-xs text-[#A5A5A5]">
-              {BUSINESS.regionLabel}
+              {t.footer.region}
             </p>
           </div>
         </div>
 
         <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-white/[0.06] pt-5 text-xs text-[#A5A5A5] sm:flex-row">
-          <p>&copy; {year} {BUSINESS.name}. All rights reserved.</p>
+          <p>&copy; {year} {BUSINESS.name}. {t.footer.rights}</p>
           <p className="text-[11px] tracking-[0.12em] uppercase text-[#A5A5A5]/75">
-            Authentic Handover Portfolio
+            {t.footer.tag}
           </p>
         </div>
       </div>

@@ -2,37 +2,39 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Phone, X } from 'lucide-react';
 import { BUSINESS, getWhatsAppUrl } from '../config/business';
+import { useLanguage } from '../context/LanguageContext';
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from './Icons';
 
 export default function FloatingContact({ hidden = false }) {
+  const { t } = useLanguage();
   const [open, setOpen] = useState(false);
 
   if (hidden) return null;
 
   const actions = [
     {
-      label: 'Call Now',
+      label: t.floating.callNow,
       href: BUSINESS.telHref,
       icon: Phone,
       external: false,
       bg: 'bg-[#151921] text-[#F5F3EE] border-white/15 hover:border-[#D9A441] hover:text-[#FFE4A1]',
     },
     {
-      label: 'WhatsApp Us',
+      label: t.floating.whatsappUs,
       href: getWhatsAppUrl(BUSINESS.messages.default),
       icon: WhatsAppIcon,
       external: true,
       bg: 'bg-[#1F8A50] text-white border-[#2AB369]/50 hover:bg-[#249E5B]',
     },
     {
-      label: 'Instagram',
+      label: t.floating.instagram,
       href: BUSINESS.instagramUrl,
       icon: InstagramIcon,
       external: true,
       bg: 'bg-[#151921] text-[#F5F3EE] border-white/15 hover:border-[#D9A441] hover:text-[#FFE4A1]',
     },
     {
-      label: 'Facebook',
+      label: t.floating.facebook,
       href: BUSINESS.facebookUrl,
       icon: FacebookIcon,
       external: true,
@@ -84,7 +86,7 @@ export default function FloatingContact({ hidden = false }) {
         className={`flex h-14 w-14 items-center justify-center rounded-full border border-[#FFE4A1]/40 bg-[#D9A441] text-[#07090C] shadow-[0_14px_38px_rgba(217,164,65,0.42)] transition-all duration-300 hover:bg-[#FFE4A1] hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFE4A1] ${
           !open ? 'fab-pulse' : ''
         }`}
-        aria-label={open ? 'Close quick contact menu' : 'Open quick contact menu'}
+        aria-label={open ? t.floating.closeLabel : t.floating.openLabel}
         aria-expanded={open}
       >
         {open ? <X className="h-5 w-5" /> : <WhatsAppIcon className="h-6 w-6" />}

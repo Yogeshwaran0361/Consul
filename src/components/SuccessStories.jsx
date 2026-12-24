@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Expand } from 'lucide-react';
 import { SOLD_BUSES } from '../data/buses';
+import { useLanguage } from '../context/LanguageContext';
 import GoldenSparkleText from './motion/GoldenSparkleText';
 import TypewriterText from './motion/TypewriterText';
 
@@ -23,6 +24,7 @@ const STORIES = STORY_IDS.map((id) =>
  * Native swipeable scroll-snap cards with next-card peek on mobile).
  */
 export default function SuccessStories({ onOpenBus }) {
+  const { t } = useLanguage();
   const [activeIdx, setActiveIdx] = useState(0);
   const mobileRailRef = useRef(null);
   const [mobileActive, setMobileActive] = useState(0);
@@ -55,12 +57,12 @@ export default function SuccessStories({ onOpenBus }) {
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-[11px] font-semibold tracking-[0.28em] text-[#D9A441] uppercase">
-              3D Photographic Exhibition
+              {t.stories.eyebrow}
             </p>
-            <h2 className="mt-3 font-display font-bold uppercase tracking-[-0.025em] leading-[1.02] text-[clamp(1.85rem,4.4vw,3.6rem)] text-[#F5F3EE]">
-              <span className="block">REAL PEOPLE. REAL BUSES.</span>
+            <h2 className="mt-3 font-display font-bold uppercase tracking-[-0.025em] leading-[1.08] text-[clamp(1.85rem,4.4vw,3.6rem)] text-[#F5F3EE]">
+              <span className="block">{t.stories.line1}</span>
               <GoldenSparkleText
-                text="REAL SUCCESS STORIES."
+                text={t.stories.line2Gold}
                 mode="entrance"
                 className="mt-1"
               />
@@ -70,7 +72,7 @@ export default function SuccessStories({ onOpenBus }) {
           <p className="max-w-sm text-[15px] text-[#A5A5A5]">
             <TypewriterText
               mode="scrub"
-              text="Real buses. Real people. Real journeys."
+              text={t.stories.typewriter}
             />
           </p>
         </div>
@@ -132,7 +134,7 @@ export default function SuccessStories({ onOpenBus }) {
                     )}
                     <div className="absolute inset-x-5 bottom-5 text-left">
                       <p className="text-[10px] font-semibold tracking-[0.2em] text-[#D9A441] uppercase">
-                        {story.storyLabel}
+                        {t.storyLabels[story.storyLabel] || story.storyLabel}
                       </p>
                       <p className="mt-0.5 font-display text-xl font-bold text-[#F5F3EE]">
                         {story.title}
@@ -151,7 +153,7 @@ export default function SuccessStories({ onOpenBus }) {
                 type="button"
                 onClick={goPrev}
                 className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-[#F5F3EE] transition-colors hover:border-[#D9A441] hover:text-[#FFE4A1]"
-                aria-label="Previous handover story"
+                aria-label={t.stories.prev}
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -159,7 +161,7 @@ export default function SuccessStories({ onOpenBus }) {
                 type="button"
                 onClick={goNext}
                 className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-[#F5F3EE] transition-colors hover:border-[#D9A441] hover:text-[#FFE4A1]"
-                aria-label="Next handover story"
+                aria-label={t.stories.next}
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -174,7 +176,8 @@ export default function SuccessStories({ onOpenBus }) {
                 {activeStory.title}
               </strong>
               {activeStory.registration ? ` (${activeStory.registration})` : ''} —{' '}
-              {activeStory.category} &middot; {activeStory.storyLabel}
+              {t.categories[activeStory.category] || activeStory.category} &middot;{' '}
+              {t.storyLabels[activeStory.storyLabel] || activeStory.storyLabel}
             </p>
           </div>
         </div>
@@ -205,7 +208,7 @@ export default function SuccessStories({ onOpenBus }) {
                       className="h-full w-full object-cover object-top"
                     />
                     <span className="absolute top-3 left-3 rounded-full bg-[#07090C]/75 px-3 py-1 text-[10px] font-semibold tracking-[0.16em] text-[#FFE4A1] uppercase backdrop-blur-md">
-                      {story.storyLabel}
+                      {t.storyLabels[story.storyLabel] || story.storyLabel}
                     </span>
                   </div>
                   <div className="mt-3 flex items-baseline justify-between gap-2">

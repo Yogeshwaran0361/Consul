@@ -91,14 +91,14 @@ export default function AboutSection({ onOpenBus }) {
                   {featureBus.registration ? ` · ${featureBus.registration}` : ''}
                 </span>
                 <span className="text-[11px] font-semibold tracking-[0.16em] text-[#9A6E1C] uppercase">
-                  {featureBus.storyLabel}
+                  {t.storyLabels[featureBus.storyLabel] || featureBus.storyLabel}
                 </span>
               </div>
             </button>
           </div>
 
           <div className="lg:col-span-6 flex flex-col gap-8">
-            {PILLARS.map((pillar, idx) => (
+            {t.about.pillars.map((pillar, idx) => (
               <div
                 key={pillar.title}
                 className="border-t border-[#111418]/18 pt-6 flex items-start gap-5"

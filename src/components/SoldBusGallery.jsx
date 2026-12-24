@@ -37,12 +37,12 @@ export default function SoldBusGallery({ onOpenBus }) {
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-[11px] font-semibold tracking-[0.28em] text-[#D9A441] uppercase">
-              Previously Sold Archive
+              {t.archive.eyebrow}
             </p>
-            <h2 className="mt-3 font-display font-bold uppercase tracking-[-0.025em] leading-[1.0] text-[clamp(2rem,4.4vw,3.6rem)] text-[#F5F3EE]">
-              Buses That Found Their{' '}
+            <h2 className="mt-3 font-display font-bold uppercase tracking-[-0.025em] leading-[1.08] text-[clamp(2rem,4.4vw,3.6rem)] text-[#F5F3EE]">
+              {t.archive.heading}{' '}
               <GoldenSparkleText
-                text="Next Destination."
+                text={t.archive.headingGold}
                 mode="entrance"
                 className="block sm:inline"
               />
@@ -79,7 +79,7 @@ export default function SoldBusGallery({ onOpenBus }) {
                     />
                   )}
                   <span className="relative z-10 whitespace-nowrap">
-                    {tab.label}
+                    {t.archive.filters[tab.id] || tab.label}
                   </span>
                 </button>
               );
@@ -128,7 +128,9 @@ export default function SoldBusGallery({ onOpenBus }) {
                       <h3 className="font-display text-lg font-semibold text-[#F5F3EE] group-hover:text-[#FFE4A1] transition-colors">
                         {bus.title}
                       </h3>
-                      <p className="text-xs text-[#A5A5A5]">{bus.category}</p>
+                      <p className="text-xs text-[#A5A5A5]">
+                        {t.categories[bus.category] || bus.category}
+                      </p>
                     </div>
                     {bus.registration && (
                       <span className="text-[11px] font-medium text-[#A5A5A5] tabular-nums shrink-0">

@@ -273,7 +273,7 @@ export default function Hero({ onExploreStories, onOpenBus }) {
             aria-label={`View full image of ${activeBus.title}`}
           >
             <p className="text-[10px] font-semibold tracking-[0.22em] text-[#D9A441] uppercase">
-              {activeBus.storyLabel}
+              {t.storyLabels[activeBus.storyLabel] || activeBus.storyLabel}
             </p>
             <p className="font-display text-sm font-semibold text-[#F5F3EE]">
               {activeBus.title}
@@ -312,7 +312,7 @@ export default function Hero({ onExploreStories, onOpenBus }) {
         className="hidden lg:flex absolute bottom-7 left-1/2 -translate-x-1/2 z-10 flex-col items-center gap-2 text-[10px] tracking-[0.28em] text-[#A5A5A5] uppercase hover:text-[#FFE4A1] transition-colors"
         aria-label="Scroll to introduction"
       >
-        <span>Scroll</span>
+        <span>{t.hero.scroll}</span>
         <span className="h-7 w-[1px] bg-gradient-to-b from-[#D9A441] to-transparent" />
       </button>
     </section>

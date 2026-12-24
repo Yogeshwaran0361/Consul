@@ -36,7 +36,7 @@ export default function ServicesSection() {
           <p className="max-w-sm text-[15px] text-[#A5A5A5]">
             <TypewriterText
               mode="scrub"
-              text="Tap any service to view details and message us directly on WhatsApp."
+              text={t.services.subtitle}
               hideCursorOnDone
             />
           </p>
@@ -82,10 +82,10 @@ export default function ServicesSection() {
                           : 'text-[#F5F3EE]/85 group-hover:text-[#F5F3EE]'
                       }`}
                     >
-                      {service.title}
+                      {t.services.items[idx]?.title || service.title}
                     </h3>
                     <p className="mt-1 text-sm sm:text-[15px] text-[#A5A5A5] line-clamp-2">
-                      {service.summary}
+                      {t.services.items[idx]?.summary || service.summary}
                     </p>
                   </div>
 
@@ -114,7 +114,7 @@ export default function ServicesSection() {
                         <p className="max-w-2xl text-[15px] leading-relaxed text-[#F5F3EE]/85">
                           <TypewriterText
                             mode="auto"
-                            text={service.details}
+                            text={t.services.items[idx]?.details || service.details}
                             speed={28}
                             startDelay={80}
                           />

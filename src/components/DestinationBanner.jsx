@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SOLD_BUSES } from '../data/buses';
+import { useLanguage } from '../context/LanguageContext';
 import ImageReveal from './motion/ImageReveal';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -12,6 +13,7 @@ gsap.registerPlugin(ScrollTrigger);
  * without obscuring any customers or bus details.
  */
 export default function DestinationBanner({ onOpenBus }) {
+  const { t } = useLanguage();
   const sectionRef = useRef(null);
   const topWordRef = useRef(null);
   const bottomWordRef = useRef(null);
@@ -71,7 +73,7 @@ export default function DestinationBanner({ onOpenBus }) {
           aria-hidden="true"
           className="pointer-events-none select-none font-display font-bold uppercase tracking-[-0.03em] leading-[0.88] text-[clamp(3.2rem,14vw,12rem)] text-outline-gold whitespace-nowrap text-left"
         >
-          THE NEXT
+          {t.destination.topWord}
         </p>
 
         {/* Centered Authentic Handover Print */}
@@ -95,14 +97,14 @@ export default function DestinationBanner({ onOpenBus }) {
                 <div className="absolute inset-x-5 bottom-4 flex items-end justify-between">
                   <div>
                     <p className="text-[10px] font-semibold tracking-[0.22em] text-[#FFE4A1] uppercase">
-                      {bus.storyLabel}
+                      {t.storyLabels[bus.storyLabel] || bus.storyLabel}
                     </p>
                     <p className="font-display text-lg font-bold text-[#F5F3EE]">
                       {bus.title}
                     </p>
                   </div>
                   <span className="text-[11px] font-medium text-[#F5F3EE]/80">
-                    {bus.category}
+                    {t.categories[bus.category] || bus.category}
                   </span>
                 </div>
               </div>
@@ -116,7 +118,7 @@ export default function DestinationBanner({ onOpenBus }) {
           aria-hidden="true"
           className="pointer-events-none select-none font-display font-bold uppercase tracking-[-0.03em] leading-[0.88] text-[clamp(2.8rem,12.2vw,10.8rem)] text-outline-ivory whitespace-nowrap text-right mt-2 sm:mt-0"
         >
-          DESTINATION
+          {t.destination.bottomWord}
         </p>
       </div>
     </section>

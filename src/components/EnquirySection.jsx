@@ -83,21 +83,21 @@ export default function EnquirySection() {
     const nextErrors = {};
 
     if (mode === 'sell') {
-      if (!sellForm.name.trim()) nextErrors.name = 'Please enter your name.';
+      if (!sellForm.name.trim()) nextErrors.name = t.enquiry.errors.name;
       if (!validatePhone(sellForm.mobile))
-        nextErrors.mobile = 'Please enter a valid 10-digit mobile number.';
+        nextErrors.mobile = t.enquiry.errors.mobile;
       if (!sellForm.manufacturer.trim())
-        nextErrors.manufacturer = 'Please enter the bus manufacturer or name.';
+        nextErrors.manufacturer = t.enquiry.errors.manufacturer;
       if (!sellForm.expectedPrice.trim())
-        nextErrors.expectedPrice = 'Please enter your expected price.';
+        nextErrors.expectedPrice = t.enquiry.errors.expectedPrice;
     } else {
-      if (!buyForm.name.trim()) nextErrors.name = 'Please enter your name.';
+      if (!buyForm.name.trim()) nextErrors.name = t.enquiry.errors.name;
       if (!validatePhone(buyForm.mobile))
-        nextErrors.mobile = 'Please enter a valid 10-digit mobile number.';
+        nextErrors.mobile = t.enquiry.errors.mobile;
       if (!buyForm.busType.trim())
-        nextErrors.busType = 'Please select your preferred bus type.';
+        nextErrors.busType = t.enquiry.errors.busType;
       if (!buyForm.budget.trim())
-        nextErrors.budget = 'Please enter your approximate budget.';
+        nextErrors.budget = t.enquiry.errors.budget;
     }
 
     setErrors(nextErrors);
@@ -211,31 +211,31 @@ export default function EnquirySection() {
                   className="space-y-5"
                 >
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <Field id="sell-name" label="Your Name" required error={errors.name}>
+                    <Field id="sell-name" label={t.enquiry.labels.name} required error={errors.name}>
                       <input
                         id="sell-name"
                         type="text"
                         value={sellForm.name}
                         onChange={updateSell('name')}
-                        placeholder="Full name"
+                        placeholder={t.enquiry.placeholders.name}
                         className={inputCls(errors.name)}
                       />
                     </Field>
 
-                    <Field id="sell-mobile" label="Mobile Number" required error={errors.mobile}>
+                    <Field id="sell-mobile" label={t.enquiry.labels.mobile} required error={errors.mobile}>
                       <input
                         id="sell-mobile"
                         type="tel"
                         value={sellForm.mobile}
                         onChange={updateSell('mobile')}
-                        placeholder="e.g. 98765 43210"
+                        placeholder={t.enquiry.placeholders.mobile}
                         className={inputCls(errors.mobile)}
                       />
                     </Field>
 
                     <Field
                       id="sell-manufacturer"
-                      label="Bus Manufacturer / Name"
+                      label={t.enquiry.labels.manufacturer}
                       required
                       error={errors.manufacturer}
                     >
@@ -244,14 +244,14 @@ export default function EnquirySection() {
                         type="text"
                         value={sellForm.manufacturer}
                         onChange={updateSell('manufacturer')}
-                        placeholder="e.g. Ashok Leyland, Tata"
+                        placeholder={t.enquiry.placeholders.manufacturer}
                         className={inputCls(errors.manufacturer)}
                       />
                     </Field>
 
                     <Field
                       id="sell-price"
-                      label="Expected Price"
+                      label={t.enquiry.labels.expectedPrice}
                       required
                       error={errors.expectedPrice}
                     >
@@ -260,7 +260,7 @@ export default function EnquirySection() {
                         type="text"
                         value={sellForm.expectedPrice}
                         onChange={updateSell('expectedPrice')}
-                        placeholder="e.g. ₹14,50,000"
+                        placeholder={t.enquiry.placeholders.expectedPrice}
                         className={inputCls(errors.expectedPrice)}
                       />
                     </Field>
@@ -274,7 +274,7 @@ export default function EnquirySection() {
                       className="inline-flex min-h-[40px] items-center gap-2 text-xs font-medium text-[#D9A441] hover:text-[#FFE4A1] transition-colors"
                       aria-expanded={showOptional}
                     >
-                      <span>{showOptional ? 'Hide' : 'Add'} Optional Bus Details</span>
+                      <span>{showOptional ? t.enquiry.hideOptional : t.enquiry.addOptional}</span>
                       <ChevronDown
                         className={`h-4 w-4 transition-transform ${
                           showOptional ? 'rotate-180' : ''
@@ -292,29 +292,29 @@ export default function EnquirySection() {
                           className="overflow-hidden"
                         >
                           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                            <Field id="sell-model" label="Bus Model">
+                            <Field id="sell-model" label={t.enquiry.labels.model}>
                               <input
                                 id="sell-model"
                                 type="text"
                                 value={sellForm.model}
                                 onChange={updateSell('model')}
-                                placeholder="e.g. Viking"
+                                placeholder={t.enquiry.placeholders.model}
                                 className={inputCls(false)}
                               />
                             </Field>
-                            <Field id="sell-year" label="Registration Year">
+                            <Field id="sell-year" label={t.enquiry.labels.year}>
                               <input
                                 id="sell-year"
                                 type="text"
                                 inputMode="numeric"
                                 value={sellForm.year}
                                 onChange={updateSell('year')}
-                                placeholder="e.g. 2019"
+                                placeholder={t.enquiry.placeholders.year}
                                 className={inputCls(false)}
                               />
                             </Field>
                             <div className="sm:col-span-2">
-                              <Field id="sell-condition" label="Condition">
+                              <Field id="sell-condition" label={t.enquiry.labels.condition}>
                                 <select
                                   id="sell-condition"
                                   value={sellForm.condition}
@@ -322,31 +322,24 @@ export default function EnquirySection() {
                                   className={inputCls(false)}
                                 >
                                   <option value="" className="bg-[#07090C]">
-                                    Select condition (optional)
+                                    {t.enquiry.placeholders.conditionSelect}
                                   </option>
-                                  <option value="Excellent — Ready to Run" className="bg-[#07090C]">
-                                    Excellent — Ready to Run
-                                  </option>
-                                  <option value="Good — Minor Service Needed" className="bg-[#07090C]">
-                                    Good — Minor Service Needed
-                                  </option>
-                                  <option value="Average — Operational" className="bg-[#07090C]">
-                                    Average — Operational
-                                  </option>
-                                  <option value="Needs Repair" className="bg-[#07090C]">
-                                    Needs Repair
-                                  </option>
+                                  {t.enquiry.conditions.map((c) => (
+                                    <option key={c} value={c} className="bg-[#07090C]">
+                                      {c}
+                                    </option>
+                                  ))}
                                 </select>
                               </Field>
                             </div>
                             <div className="sm:col-span-2">
-                              <Field id="sell-details" label="Additional Notes">
+                              <Field id="sell-details" label={t.enquiry.labels.details}>
                                 <textarea
                                   id="sell-details"
                                   rows={2}
                                   value={sellForm.details}
                                   onChange={updateSell('details')}
-                                  placeholder="AC/Non-AC, seating, permit, location..."
+                                  placeholder={t.enquiry.placeholders.details}
                                   className={inputCls(false)}
                                 />
                               </Field>
@@ -367,31 +360,31 @@ export default function EnquirySection() {
                   className="space-y-5"
                 >
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <Field id="buy-name" label="Your Name" required error={errors.name}>
+                    <Field id="buy-name" label={t.enquiry.labels.name} required error={errors.name}>
                       <input
                         id="buy-name"
                         type="text"
                         value={buyForm.name}
                         onChange={updateBuy('name')}
-                        placeholder="Full name"
+                        placeholder={t.enquiry.placeholders.name}
                         className={inputCls(errors.name)}
                       />
                     </Field>
 
-                    <Field id="buy-mobile" label="Mobile Number" required error={errors.mobile}>
+                    <Field id="buy-mobile" label={t.enquiry.labels.mobile} required error={errors.mobile}>
                       <input
                         id="buy-mobile"
                         type="tel"
                         value={buyForm.mobile}
                         onChange={updateBuy('mobile')}
-                        placeholder="e.g. 98765 43210"
+                        placeholder={t.enquiry.placeholders.mobile}
                         className={inputCls(errors.mobile)}
                       />
                     </Field>
 
                     <Field
                       id="buy-type"
-                      label="Preferred Bus Type"
+                      label={t.enquiry.labels.busType}
                       required
                       error={errors.busType}
                     >
@@ -402,36 +395,23 @@ export default function EnquirySection() {
                         className={inputCls(errors.busType)}
                       >
                         <option value="" className="bg-[#07090C]">
-                          Select bus category
+                          {t.enquiry.placeholders.busTypeSelect}
                         </option>
-                        <option value="AC Air Bus / Tourist Coach" className="bg-[#07090C]">
-                          AC Air Bus / Tourist Coach
-                        </option>
-                        <option value="Non-AC Air Bus" className="bg-[#07090C]">
-                          Non-AC Air Bus
-                        </option>
-                        <option value="Route / Stage Carriage Bus" className="bg-[#07090C]">
-                          Route / Stage Carriage Bus
-                        </option>
-                        <option value="School / Staff / College Bus" className="bg-[#07090C]">
-                          School / Staff / College Bus
-                        </option>
-                        <option value="Sleeper Coach" className="bg-[#07090C]">
-                          Sleeper Coach
-                        </option>
-                        <option value="Open to Suitable Options" className="bg-[#07090C]">
-                          Open to Suitable Options
-                        </option>
+                        {t.enquiry.busTypes.map((bt) => (
+                          <option key={bt} value={bt} className="bg-[#07090C]">
+                            {bt}
+                          </option>
+                        ))}
                       </select>
                     </Field>
 
-                    <Field id="buy-budget" label="Budget" required error={errors.budget}>
+                    <Field id="buy-budget" label={t.enquiry.labels.budget} required error={errors.budget}>
                       <input
                         id="buy-budget"
                         type="text"
                         value={buyForm.budget}
                         onChange={updateBuy('budget')}
-                        placeholder="e.g. ₹10 Lakh – ₹18 Lakh"
+                        placeholder={t.enquiry.placeholders.budget}
                         className={inputCls(errors.budget)}
                       />
                     </Field>
@@ -444,7 +424,7 @@ export default function EnquirySection() {
                       className="inline-flex min-h-[40px] items-center gap-2 text-xs font-medium text-[#D9A441] hover:text-[#FFE4A1] transition-colors"
                       aria-expanded={showOptional}
                     >
-                      <span>{showOptional ? 'Hide' : 'Add'} Optional Preferences</span>
+                      <span>{showOptional ? t.enquiry.hidePrefs : t.enquiry.addPrefs}</span>
                       <ChevronDown
                         className={`h-4 w-4 transition-transform ${
                           showOptional ? 'rotate-180' : ''
@@ -462,23 +442,23 @@ export default function EnquirySection() {
                           className="overflow-hidden"
                         >
                           <div className="mt-4 grid grid-cols-1 gap-4">
-                            <Field id="buy-manufacturer" label="Preferred Manufacturer">
+                            <Field id="buy-manufacturer" label={t.enquiry.labels.preferredManufacturer}>
                               <input
                                 id="buy-manufacturer"
                                 type="text"
                                 value={buyForm.preferredManufacturer}
                                 onChange={updateBuy('preferredManufacturer')}
-                                placeholder="e.g. Ashok Leyland, Tata, or Any"
+                                placeholder={t.enquiry.placeholders.preferredManufacturer}
                                 className={inputCls(false)}
                               />
                             </Field>
-                            <Field id="buy-requirements" label="Additional Requirements">
+                            <Field id="buy-requirements" label={t.enquiry.labels.requirements}>
                               <textarea
                                 id="buy-requirements"
                                 rows={2}
                                 value={buyForm.requirements}
                                 onChange={updateBuy('requirements')}
-                                placeholder="Year range, seating capacity, route use..."
+                                placeholder={t.enquiry.placeholders.requirements}
                                 className={inputCls(false)}
                               />
                             </Field>
@@ -493,7 +473,7 @@ export default function EnquirySection() {
 
             <div className="mt-7 flex flex-col items-center justify-between gap-4 border-t border-white/[0.08] pt-6 sm:flex-row">
               <p className="text-xs text-[#A5A5A5] text-center sm:text-left">
-                Review and send your pre-filled message directly in WhatsApp.
+                {t.enquiry.footerNote}
               </p>
               <button
                 type="submit"
