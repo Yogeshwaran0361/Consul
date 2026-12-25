@@ -1,4 +1,4 @@
-import { Phone, ArrowUpRight } from 'lucide-react';
+import { MapPin, Phone, ArrowUpRight } from 'lucide-react';
 import { BUSINESS, getWhatsAppUrl } from '../config/business';
 import { SOLD_BUSES } from '../data/buses';
 import { useLanguage } from '../context/LanguageContext';
@@ -88,13 +88,17 @@ export default function ContactSection() {
           />
         </p>
 
-        <div className="mt-8">
+        <div className="mt-8 flex flex-col items-center gap-3">
           <a
             href={BUSINESS.telHref}
             className="inline-block font-display text-[clamp(1.9rem,4.8vw,3.4rem)] font-bold tracking-[0.02em] text-[#F5F3EE] tabular-nums transition-colors hover:text-[#FFE4A1]"
           >
             {BUSINESS.mobileDisplay}
           </a>
+          <p className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium tracking-[0.06em] text-[#FFE4A1]/90">
+            <MapPin className="h-4 w-4 text-[#D9A441] shrink-0" />
+            <span>{t.footer.region}</span>
+          </p>
         </div>
 
         <div className="mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
