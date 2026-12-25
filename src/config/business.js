@@ -1,8 +1,8 @@
 export const BUSINESS = {
-  name: 'Sri Sabari Bus Consulting',
+  name: 'Sri Sabari Bus Consulting Karaikudi',
   shortName: 'SRI SABARI',
-  subtitle: 'BUS CONSULTING',
-  regionLabel: 'Tamil Nadu',
+  subtitle: 'BUS CONSULTING · KARAIKUDI',
+  regionLabel: 'Karaikudi, Sivaganga District, Tamil Nadu',
   mobileDisplay: '+91 95979 77336',
   telHref: 'tel:+919597977336',
   whatsappNumber: '919597977336',
@@ -11,7 +11,7 @@ export const BUSINESS = {
     'https://www.instagram.com/srisabaribusconsultingkkdipdkt/',
   facebookUrl: 'https://www.facebook.com/share/1Qa2LR2ycP/',
   description:
-    'Professional used bus buying, selling and consultancy. Connecting the right buses with the right people through transparent guidance and direct communication.',
+    'Sri Sabari Bus Consulting Karaikudi (Sivaganga District, Tamil Nadu) — professional used bus buying, selling and consultancy connecting the right buses with the right people.',
   messages: {
     default:
       'Hello, I visited your bus consultancy website and would like to know more about your bus buying and selling services.',

@@ -106,7 +106,7 @@ export default function Navbar({ onNavigate }) {
               <span className="block font-display text-sm sm:text-base font-bold tracking-[0.18em] text-[#F5F3EE]">
                 {BUSINESS.shortName}
               </span>
-              <span className="mt-0.5 block text-[9px] font-medium tracking-[0.3em] text-[#D9A441]">
+              <span className="mt-0.5 block text-[8.5px] sm:text-[9px] font-medium tracking-[0.2em] sm:tracking-[0.26em] text-[#D9A441] whitespace-nowrap">
                 {BUSINESS.subtitle}
               </span>
             </div>

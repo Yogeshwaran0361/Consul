@@ -19,7 +19,7 @@ export const TRANSLATIONS = {
       line3: 'THE BEST PRICE.',
       typewriter: 'Every bus deserves the right destination.',
       subtitle:
-        'Professional used bus buying, selling and consultancy across Tamil Nadu. Direct communication, authentic handovers.',
+        'Sri Sabari Bus Consulting Karaikudi — professional used bus buying, selling and consultancy across Sivaganga District, Pudukkottai & Tamil Nadu.',
       ctaPrimary: 'Sell Your Bus',
       ctaSecondary: 'Explore in 3D',
       conceptualNote: 'Conceptual 3D coach representation',
@@ -141,7 +141,7 @@ export const TRANSLATIONS = {
       },
     },
     about: {
-      eyebrow: 'Editorial Introduction',
+      eyebrow: 'Sri Sabari Consulting · Karaikudi',
       headingTop: 'More than a sale.',
       headingBottom: 'A better way forward.',
       manifesto:
@@ -383,7 +383,7 @@ export const TRANSLATIONS = {
         'Every Bus. A New Journey. Authentic used bus buying, selling and consultancy with direct communication.',
       quickNav: 'Quick Navigation',
       directContact: 'Direct Contact',
-      region: 'Tamil Nadu',
+      region: 'Karaikudi, Sivaganga District, Tamil Nadu',
       rights: 'All rights reserved.',
       tag: 'Authentic Handover Portfolio',
     },
@@ -441,7 +441,7 @@ export const TRANSLATIONS = {
       line3: 'சரியான விலை.',
       typewriter: 'ஒவ்வொரு பேருந்துக்கும் நல்ல ஒரு புதிய கை சேரணும்.',
       subtitle:
-        'தமிழ்நாடு முழுக்க பழைய பேருந்து வாங்க, விற்க, நேரடி நம்பிக்கையான ஆலோசனை. இடையில் யாரும் இல்லை — நேர்மையான பரிவர்த்தனை.',
+        'ஸ்ரீ சபரி பஸ் கன்சல்டிங் காரைக்குடி — சிவகங்கை மாவட்டம், புதுக்கோட்டை மற்றும் தமிழ்நாடு முழுக்க நம்பிக்கையான பழைய பேருந்து வாங்க, விற்க நேரடி ஆலோசனை.',
       ctaPrimary: 'பேருந்து விற்கலாம்',
       ctaSecondary: '3D-இல் பாருங்க',
       conceptualNote: 'இது மாதிரி 3D பேருந்து காட்சி',
@@ -563,7 +563,7 @@ export const TRANSLATIONS = {
       },
     },
     about: {
-      eyebrow: 'எங்களைப் பற்றி',
+      eyebrow: 'ஸ்ரீ சபரி கன்சல்டிங் · காரைக்குடி',
       headingTop: 'விற்பனை மட்டும் இல்ல.',
       headingBottom: 'நல்ல வழிகாட்டுதல்.',
       manifesto:
@@ -795,7 +795,7 @@ export const TRANSLATIONS = {
         'ஒவ்வொரு பேருந்துக்கும் ஒரு புதுப் பயணம். உண்மையான ஒப்பந்த போட்டோக்கள் மற்றும் நேரடி ஆலோசனை.',
       quickNav: 'விரைவான இணைப்புகள்',
       directContact: 'நேரடி தொடர்பு',
-      region: 'தமிழ்நாடு',
+      region: 'காரைக்குடி, சிவகங்கை மாவட்டம், தமிழ்நாடு',
       rights: 'அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.',
       tag: 'உண்மையான ஒப்பந்தத் தொகுப்பு',
     },
