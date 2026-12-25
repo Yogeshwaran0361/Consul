@@ -20,6 +20,8 @@ import SoldBusGallery from './components/SoldBusGallery';
 import JourneyTimeline from './components/JourneyTimeline';
 import EnquirySection from './components/EnquirySection';
 import FaqSection from './components/FaqSection';
+import OwnerSection from './components/OwnerSection';
+import OwnerPage from './components/OwnerPage';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import FloatingContact from './components/FloatingContact';
@@ -33,6 +35,47 @@ export default function App() {
     items: SOLD_BUSES,
     index: null,
   });
+  const [showOwnerPage, setShowOwnerPage] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return (
+      window.location.pathname === '/owner' ||
+      window.location.hash === '#/owner'
+    );
+  });
+
+  useEffect(() => {
+    const onPop = () => {
+      setShowOwnerPage(
+        window.location.pathname === '/owner' ||
+          window.location.hash === '#/owner'
+      );
+    };
+    window.addEventListener('popstate', onPop);
+    window.addEventListener('hashchange', onPop);
+    return () => {
+      window.removeEventListener('popstate', onPop);
+      window.removeEventListener('hashchange', onPop);
+    };
+  }, []);
+
+  const openOwnerPage = useCallback(() => {
+    setShowOwnerPage(true);
+    try {
+      window.history.pushState({ page: 'owner' }, '', '/owner');
+    } catch {
+      window.location.hash = '#/owner';
+    }
+  }, []);
+
+  const closeOwnerPage = useCallback(() => {
+    setShowOwnerPage(false);
+    try {
+      window.history.pushState({ page: 'home' }, '', '/');
+    } catch {
+      window.location.hash = '';
+    }
+    window.setTimeout(() => ScrollTrigger.refresh(), 120);
+  }, []);
 
   // Desktop-only Lenis so phones keep native touch scrolling at full speed
   useEffect(() => {
@@ -104,6 +147,16 @@ export default function App() {
 
   const isLightboxOpen = lightboxState.index !== null;
 
+  if (showOwnerPage) {
+    return (
+      <LanguageProvider>
+        <MotionConfig reducedMotion="user">
+          <OwnerPage onBack={closeOwnerPage} />
+        </MotionConfig>
+      </LanguageProvider>
+    );
+  }
+
   return (
     <LanguageProvider>
       <MotionConfig reducedMotion="user">
@@ -111,7 +164,7 @@ export default function App() {
           <LoadingScreen onDone={handleLoaderDone} />
           <ScrollProgress />
           <CustomCursor />
-          <Navbar onNavigate={handleNavigate} />
+          <Navbar onNavigate={handleNavigate} onOpenOwner={openOwnerPage} />
 
           <main>
             <Hero
@@ -130,10 +183,11 @@ export default function App() {
             <JourneyTimeline />
             <EnquirySection />
             <FaqSection />
+            <OwnerSection onOpenOwnerPage={openOwnerPage} />
             <ContactSection />
           </main>
 
-          <Footer onNavigate={handleNavigate} />
+          <Footer onNavigate={handleNavigate} onOpenOwner={openOwnerPage} />
           <FloatingContact hidden={isLightboxOpen} />
 
           <ImageLightbox

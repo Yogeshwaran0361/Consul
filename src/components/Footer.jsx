@@ -3,7 +3,7 @@ import { BUSINESS, getWhatsAppUrl } from '../config/business';
 import { useLanguage } from '../context/LanguageContext';
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from './Icons';
 
-export default function Footer({ onNavigate }) {
+export default function Footer({ onNavigate, onOpenOwner }) {
   const { t } = useLanguage();
   const year = new Date().getFullYear();
 
@@ -16,6 +16,7 @@ export default function Footer({ onNavigate }) {
     { id: 'sold-buses', label: t.nav.archive },
     { id: 'how-it-works', label: t.nav.journey },
     { id: 'faq', label: t.nav.faq },
+    { id: 'owner-page', label: t.nav.owner, isRoute: true },
     { id: 'contact', label: t.nav.contact },
   ];
 
@@ -74,10 +75,11 @@ export default function Footer({ onNavigate }) {
               {navItems.map((link) => (
                 <li key={link.id}>
                   <a
-                    href={`#${link.id}`}
+                    href={link.isRoute ? '/owner' : `#${link.id}`}
                     onClick={(e) => {
                       e.preventDefault();
-                      onNavigate?.(link.id);
+                      if (link.isRoute) onOpenOwner?.();
+                      else onNavigate?.(link.id);
                     }}
                     className="text-sm text-[#A5A5A5] transition-colors hover:text-[#F5F3EE]"
                   >

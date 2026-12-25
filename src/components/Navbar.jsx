@@ -5,7 +5,7 @@ import { BUSINESS, getWhatsAppUrl } from '../config/business';
 import { useLanguage } from '../context/LanguageContext';
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from './Icons';
 
-export default function Navbar({ onNavigate }) {
+export default function Navbar({ onNavigate, onOpenOwner }) {
   const { lang, setLang, t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState('home');
@@ -20,6 +20,7 @@ export default function Navbar({ onNavigate }) {
     { id: 'sold-buses', label: t.nav.archive },
     { id: 'how-it-works', label: t.nav.journey },
     { id: 'faq', label: t.nav.faq },
+    { id: 'owner-page', label: t.nav.owner, isRoute: true },
     { id: 'contact', label: t.nav.contact },
   ];
 
@@ -61,9 +62,13 @@ export default function Navbar({ onNavigate }) {
     };
   }, [menuOpen]);
 
-  const handleLinkClick = (e, id) => {
+  const handleLinkClick = (e, id, isRoute = false) => {
     e.preventDefault();
     setMenuOpen(false);
+    if (isRoute) {
+      onOpenOwner?.();
+      return;
+    }
     onNavigate?.(id);
   };
 
@@ -111,8 +116,8 @@ export default function Navbar({ onNavigate }) {
               return (
                 <a
                   key={link.id}
-                  href={`#${link.id}`}
-                  onClick={(e) => handleLinkClick(e, link.id)}
+                  href={link.isRoute ? '/owner' : `#${link.id}`}
+                  onClick={(e) => handleLinkClick(e, link.id, link.isRoute)}
                   className={`relative whitespace-nowrap py-1 text-[11px] font-medium tracking-[0.1em] uppercase transition-colors duration-300 ${
                     isActive
                       ? 'text-[#F5F3EE]'
@@ -237,8 +242,8 @@ export default function Navbar({ onNavigate }) {
                 {navItems.map((link, idx) => (
                   <motion.a
                     key={link.id}
-                    href={`#${link.id}`}
-                    onClick={(e) => handleLinkClick(e, link.id)}
+                    href={link.isRoute ? '/owner' : `#${link.id}`}
+                    onClick={(e) => handleLinkClick(e, link.id, link.isRoute)}
                     initial={{ opacity: 0, x: -16 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.04 * idx, duration: 0.35 }}

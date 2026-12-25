@@ -1,0 +1,136 @@
+import { ArrowUpRight, MapPin, Phone } from 'lucide-react';
+import { BUSINESS, getWhatsAppUrl } from '../config/business';
+import { useLanguage } from '../context/LanguageContext';
+import GoldenSparkleText from './motion/GoldenSparkleText';
+import TypewriterText from './motion/TypewriterText';
+import ImageReveal from './motion/ImageReveal';
+import { WhatsAppIcon } from './Icons';
+
+/**
+ * Beautiful Owner / Proprietor spotlight section near the end of the homepage.
+ * Links cleanly to the dedicated /owner page for full profile view.
+ */
+export default function OwnerSection({ onOpenOwnerPage }) {
+  const { t } = useLanguage();
+
+  return (
+    <section
+      id="owner"
+      className="relative overflow-x-clip bg-[#101318] py-20 sm:py-28 lg:py-32"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D9A441]/35 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[-120px] top-1/2 -translate-y-1/2 h-[420px] w-[420px] rounded-full bg-[#D9A441]/[0.08] blur-[130px]"
+      />
+
+      <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
+          {/* Portrait Frame */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-start">
+            <div className="relative w-full max-w-[380px]">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-3 rounded-[30px] border border-[#D9A441]/25 bg-gradient-to-br from-[#D9A441]/12 via-transparent to-transparent"
+              />
+              <button
+                type="button"
+                onClick={onOpenOwnerPage}
+                data-cursor-label="VIEW"
+                className="group relative block w-full overflow-hidden rounded-[24px] border border-white/15 bg-[#07090C] shadow-[0_28px_80px_rgba(0,0,0,0.7)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441]"
+                aria-label={t.owner.viewProfile}
+              >
+                <ImageReveal direction="up">
+                  <div className="relative aspect-[3/3.9] overflow-hidden">
+                    <img
+                      src={BUSINESS.owner.photo}
+                      alt={`${BUSINESS.owner.displayName} — ${BUSINESS.name}`}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#07090C]/92 via-[#07090C]/35 to-transparent" />
+                    <div className="absolute inset-x-5 bottom-4 text-left">
+                      <span className="inline-block rounded-full border border-[#D9A441]/45 bg-[#07090C]/75 px-3 py-1 text-[10px] font-semibold tracking-[0.2em] text-[#FFE4A1] uppercase backdrop-blur-md">
+                        {t.owner.badge}
+                      </span>
+                    </div>
+                  </div>
+                </ImageReveal>
+              </button>
+            </div>
+          </div>
+
+          {/* Details & Actions */}
+          <div className="lg:col-span-7 text-center lg:text-left">
+            <p className="text-[11px] font-semibold tracking-[0.28em] text-[#D9A441] uppercase">
+              {t.owner.eyebrow}
+            </p>
+
+            <h2 className="mt-4 font-display font-bold uppercase tracking-[-0.025em] leading-[1.02] text-[clamp(2.2rem,5vw,4.1rem)] text-[#F5F3EE]">
+              <GoldenSparkleText
+                text="K. SABARI"
+                mode="entrance"
+                className="inline-block"
+              />{' '}
+              <span className="text-[#FFE4A1]/90 text-[0.6em] font-semibold tracking-[0.08em] align-baseline">
+                DME
+              </span>
+            </h2>
+
+            <p className="mt-2 text-sm sm:text-base font-medium tracking-[0.08em] text-[#D9A441] uppercase">
+              {t.owner.role}
+            </p>
+
+            <p className="mt-5 mx-auto lg:mx-0 max-w-xl text-[15px] sm:text-lg leading-relaxed text-[#A5A5A5]">
+              <TypewriterText
+                mode="scrub"
+                text={t.owner.bio}
+                hideCursorOnDone
+              />
+            </p>
+
+            <div className="mt-5 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-[#F5F3EE]/85">
+              <span className="inline-flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-[#D9A441] shrink-0" />
+                <span>{t.footer.region}</span>
+              </span>
+              <a
+                href={BUSINESS.telHref}
+                className="inline-flex items-center gap-2 tabular-nums hover:text-[#FFE4A1] transition-colors"
+              >
+                <Phone className="h-4 w-4 text-[#D9A441] shrink-0" />
+                <span>{BUSINESS.mobileDisplay}</span>
+              </a>
+            </div>
+
+            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+              <a
+                href={getWhatsAppUrl(
+                  `Hello K. Sabari (${BUSINESS.name}), I visited your website and would like to speak regarding bus buying or selling.`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-[#D9A441] px-7 py-3.5 text-xs font-bold tracking-[0.14em] uppercase text-[#07090C] transition-colors hover:bg-[#FFE4A1]"
+              >
+                <WhatsAppIcon className="h-4 w-4" />
+                <span>{t.owner.chatBtn}</span>
+              </a>
+
+              <button
+                type="button"
+                onClick={onOpenOwnerPage}
+                className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#D9A441]/45 bg-[#07090C]/55 px-6 py-3.5 text-xs font-semibold tracking-[0.12em] uppercase text-[#FFE4A1] transition-all hover:bg-[#D9A441]/12 hover:border-[#D9A441]"
+              >
+                <span>{t.owner.viewProfile}</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -4,6 +4,12 @@ export const BUSINESS = {
   subtitle: 'BUS CONSULTING · KARAIKUDI',
   address: 'V.O.C Road, Karaikudi',
   regionLabel: 'V.O.C Road, Karaikudi, Sivaganga District, Tamil Nadu',
+  owner: {
+    name: 'K. SABARI',
+    qualification: 'DME',
+    displayName: 'K. SABARI, DME',
+    photo: '/images/owner/k-sabari.webp',
+  },
   mobileDisplay: '+91 95979 77336',
   telHref: 'tel:+919597977336',
   whatsappNumber: '919597977336',

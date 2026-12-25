@@ -9,6 +9,7 @@ export const TRANSLATIONS = {
       archive: 'Sold Buses',
       journey: 'How It Works',
       faq: 'FAQ',
+      owner: 'Owner',
       contact: 'Contact',
       sellCta: 'Sell Your Bus',
     },
@@ -366,6 +367,17 @@ export const TRANSLATIONS = {
         budget: 'Please enter your approximate budget.',
       },
     },
+    owner: {
+      eyebrow: 'Proprietor & Consultant',
+      badge: 'Owner · Sri Sabari Consulting',
+      role: 'Owner & Bus Consultant',
+      bio: 'Personally leading Sri Sabari Bus Consulting Karaikudi with transparent communication, direct buyer-and-seller connections, and hands-on support through every completed bus handover.',
+      pageIntro:
+        'Welcome to Sri Sabari Bus Consulting Karaikudi. Every enquiry is handled directly and transparently — whether you are selling your used bus for the right market value or searching for your next vehicle across Karaikudi, Sivaganga District, Pudukkottai, and Tamil Nadu.',
+      viewProfile: 'View Owner Page',
+      chatBtn: 'Message K. Sabari',
+      backHome: 'Back to Home',
+    },
     contact: {
       eyebrow: 'Direct Contact',
       headingTop: 'Your Next Journey',
@@ -431,6 +443,7 @@ export const TRANSLATIONS = {
       archive: 'விற்கப்பட்ட பேருந்துகள்',
       journey: 'நடைமுறை',
       faq: 'கேள்விகள்',
+      owner: 'உரிமையாளர்',
       contact: 'தொடர்பு',
       sellCta: 'பேருந்து விற்க',
     },
@@ -777,6 +790,17 @@ export const TRANSLATIONS = {
         busType: 'பேருந்து வகையைத் தேர்வு செய்ங்க.',
         budget: 'தோராயமான பட்ஜெட்டை எழுதுங்க.',
       },
+    },
+    owner: {
+      eyebrow: 'உரிமையாளர் & ஆலோசகர்',
+      badge: 'உரிமையாளர் · ஸ்ரீ சபரி கன்சல்டிங்',
+      role: 'உரிமையாளர் & பேருந்து ஆலோசகர்',
+      bio: 'ஸ்ரீ சபரி பஸ் கன்சல்டிங் காரைக்குடியை நேரடியாக வழிநடத்தி, ஒவ்வொரு வாடிக்கையாளருடனும் வெளிப்படையா பேசி, வண்டி கை மாறும் வரைக்கும் நேர்மையா துணை நிற்கிறார்.',
+      pageIntro:
+        'ஸ்ரீ சபரி பஸ் கன்சல்டிங் காரைக்குடிக்கு வரவேற்கிறோம். உங்க பழைய பேருந்தை சரியான விலைக்கு விற்கணும்னாலும், நல்ல வண்டி வாங்கணும்னாலும் — எந்த இடைத்தரகும் இல்லாமல் நேரடியாக K. Sabari, DME அவர்களிடம் பேசலாம்.',
+      viewProfile: 'உரிமையாளர் பக்கம் பார்க்க',
+      chatBtn: 'K. Sabari-க்கு மெசேஜ்',
+      backHome: 'முகப்புக்குத் திரும்ப',
     },
     contact: {
       eyebrow: 'நேரடி தொடர்பு',
