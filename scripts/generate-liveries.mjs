@@ -3,8 +3,7 @@ import sharp from 'sharp';
 
 const BASE_ATLAS =
   'C:/Users/yoges/.gemini/antigravity/brain/87ec5a13-491a-4936-8650-ba8298c6ec92/scratch/bus_diffuse.jpg';
-const SPIDER_SRC =
-  'C:/Users/yoges/.gemini/antigravity/brain/87ec5a13-491a-4936-8650-ba8298c6ec92/.user_uploaded/media_1798170713369_615b1231.jpg';
+const BLUE_CUTOUT = 'public/images/showroom/coach-blue.webp';
 const OUT_DIR = 'public/models/textures';
 
 function makeBlueOverlay() {
@@ -23,7 +22,6 @@ function makeBlueOverlay() {
     </defs>
     <rect width="2048" height="2048" fill="url(#rb)"/>
     <rect x="520" y="340" width="1140" height="230" rx="60" fill="#EEF3FA" opacity="0.22"/>
-    <!-- RIGHT SIDE body panel (y: 1210..1490, x: 200..1820) -->
     <g>
       <rect x="200" y="1215" width="1620" height="16" fill="#F59E0B"/>
       <polygon points="200,1300 920,1260 1560,1490 1200,1490 680,1340 200,1370" fill="url(#slv)"/>
@@ -31,7 +29,6 @@ function makeBlueOverlay() {
       <polygon points="220,1360 760,1390 1140,1490 880,1490 520,1430 220,1440" fill="#061126"/>
       <polygon points="1150,1250 1820,1410 1820,1460 1080,1285" fill="#E2E8F0"/>
     </g>
-    <!-- LEFT SIDE body panel (upside-down y: 1515..1790, x: 0..1620) -->
     <g transform="translate(1620, 3305) rotate(180)">
       <rect x="0" y="1525" width="1620" height="16" fill="#F59E0B"/>
       <polygon points="0,1610 720,1570 1360,1790 1000,1790 480,1650 0,1680" fill="url(#slv)"/>
@@ -39,12 +36,56 @@ function makeBlueOverlay() {
       <polygon points="20,1670 560,1700 940,1790 680,1790 320,1740 20,1750" fill="#061126"/>
       <polygon points="950,1560 1620,1720 1620,1760 880,1595" fill="#E2E8F0"/>
     </g>
-    <!-- FRONT fascia silver V-swoosh (x: 1620..2048, y: 1480..2048) -->
     <polygon points="1630,1520 1840,1640 2048,1520 2048,1585 1840,1700 1630,1585" fill="url(#slv)"/>
     <rect x="1630" y="1680" width="418" height="14" fill="#F59E0B"/>
-    <!-- REAR stripe -->
     <rect x="420" y="210" width="600" height="16" fill="#F59E0B"/>
     <polygon points="420,250 1020,250 1020,310 420,330" fill="url(#slv)"/>
+  </svg>`);
+}
+
+function makeEmeraldOverlay() {
+  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+    <defs>
+      <linearGradient id="em" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0D9488"/>
+        <stop offset="52%" stop-color="#065F5B"/>
+        <stop offset="100%" stop-color="#042F2E"/>
+      </linearGradient>
+      <linearGradient id="prl" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#F7F5EE"/>
+        <stop offset="55%" stop-color="#E7E0CE"/>
+        <stop offset="100%" stop-color="#FFFFFF"/>
+      </linearGradient>
+      <linearGradient id="gd" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#F6C453"/>
+        <stop offset="50%" stop-color="#D9A441"/>
+        <stop offset="100%" stop-color="#FFE6A8"/>
+      </linearGradient>
+    </defs>
+    <rect width="2048" height="2048" fill="url(#em)"/>
+    <rect x="520" y="330" width="1140" height="240" rx="64" fill="url(#prl)" opacity="0.26"/>
+    <!-- RIGHT SIDE luxury emerald, pearl & gold curves -->
+    <g>
+      <rect x="200" y="1212" width="1620" height="14" fill="url(#gd)"/>
+      <path d="M 200 1300 C 600 1230, 1180 1265, 1820 1445 L 1820 1490 L 960 1490 C 640 1390, 420 1365, 200 1380 Z" fill="url(#prl)"/>
+      <path d="M 300 1252 C 740 1225, 1220 1295, 1790 1490 L 1660 1490 C 1180 1320, 740 1260, 300 1280 Z" fill="url(#gd)"/>
+      <path d="M 200 1398 C 520 1378, 860 1418, 1180 1490 L 760 1490 C 520 1448, 340 1440, 200 1455 Z" fill="#042F2E"/>
+      <path d="M 1060 1240 C 1340 1260, 1580 1320, 1820 1408 L 1820 1435 C 1560 1352, 1310 1290, 1020 1262 Z" fill="url(#gd)"/>
+    </g>
+    <!-- LEFT SIDE upside-down mirror -->
+    <g transform="translate(1620, 3305) rotate(180)">
+      <rect x="0" y="1522" width="1620" height="14" fill="url(#gd)"/>
+      <path d="M 0 1610 C 400 1540, 980 1575, 1620 1755 L 1620 1790 L 760 1790 C 440 1700, 220 1675, 0 1690 Z" fill="url(#prl)"/>
+      <path d="M 100 1562 C 540 1535, 1020 1605, 1590 1790 L 1460 1790 C 980 1630, 540 1570, 100 1590 Z" fill="url(#gd)"/>
+      <path d="M 0 1708 C 320 1688, 660 1728, 980 1790 L 560 1790 C 320 1758, 140 1750, 0 1765 Z" fill="#042F2E"/>
+      <path d="M 860 1550 C 1140 1570, 1380 1630, 1620 1718 L 1620 1745 C 1360 1662, 1110 1600, 820 1572 Z" fill="url(#gd)"/>
+    </g>
+    <!-- FRONT fascia champagne-gold V -->
+    <polygon points="1630,1520 1840,1640 2048,1520 2048,1590 1840,1710 1630,1590" fill="url(#prl)"/>
+    <polygon points="1630,1558 1840,1678 2048,1558 2048,1586 1840,1706 1630,1586" fill="url(#gd)"/>
+    <!-- REAR accent -->
+    <rect x="420" y="205" width="600" height="16" fill="url(#gd)"/>
+    <polygon points="420,242 1020,242 1020,310 420,326" fill="url(#prl)"/>
   </svg>`);
 }
 
@@ -69,7 +110,6 @@ function makeMaroonOverlay() {
     </defs>
     <rect width="2048" height="2048" fill="url(#mr)"/>
     <rect x="500" y="320" width="1200" height="260" rx="60" fill="url(#crm)" opacity="0.28"/>
-    <!-- RIGHT SIDE body panel -->
     <g>
       <rect x="200" y="1215" width="1620" height="120" fill="url(#crm)"/>
       <rect x="200" y="1215" width="1620" height="16" fill="url(#gld)"/>
@@ -78,7 +118,6 @@ function makeMaroonOverlay() {
       <polygon points="220,1390 880,1355 1280,1490 1000,1490 620,1425 220,1455" fill="url(#crm)"/>
       <polygon points="1180,1245 1820,1410 1820,1465 1100,1278" fill="url(#gld)"/>
     </g>
-    <!-- LEFT SIDE body panel (upside-down) -->
     <g transform="translate(1620, 3305) rotate(180)">
       <rect x="0" y="1525" width="1620" height="120" fill="url(#crm)"/>
       <rect x="0" y="1525" width="1620" height="16" fill="url(#gld)"/>
@@ -87,49 +126,11 @@ function makeMaroonOverlay() {
       <polygon points="20,1700 680,1665 1080,1790 800,1790 420,1735 20,1765" fill="url(#crm)"/>
       <polygon points="980,1555 1620,1720 1620,1775 900,1588" fill="url(#gld)"/>
     </g>
-    <!-- FRONT fascia gold V-swoosh -->
     <polygon points="1630,1520 1840,1640 2048,1520 2048,1590 1840,1710 1630,1590" fill="url(#crm)"/>
     <polygon points="1630,1555 1840,1675 2048,1555 2048,1585 1840,1705 1630,1585" fill="url(#gld)"/>
-    <!-- REAR accent -->
     <rect x="420" y="200" width="600" height="18" fill="url(#gld)"/>
     <polygon points="420,235 1020,235 1020,310 420,325" fill="url(#crm)"/>
   </svg>`);
-}
-
-async function buildGraphicOverlay() {
-  const sMeta = await sharp(SPIDER_SRC).metadata();
-  // Extract the actual vibrant Spider-Man swirl artwork so the hero sits clearly in frame
-  const strip = await sharp(SPIDER_SRC)
-    .extract({
-      left: Math.round(sMeta.width * 0.02),
-      top: Math.round(sMeta.height * 0.44),
-      width: Math.round(sMeta.width * 0.48),
-      height: Math.round(sMeta.height * 0.22),
-    })
-    .resize(1640, 295, { fit: 'cover', position: 'top' })
-    .toBuffer();
-
-  const stripFlipped = await sharp(strip).flip().flop().toBuffer();
-
-  const bgGrad = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048">
-    <defs>
-      <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#0EA5E9"/>
-        <stop offset="35%" stop-color="#E11D48"/>
-        <stop offset="70%" stop-color="#F59E0B"/>
-        <stop offset="100%" stop-color="#4F46E5"/>
-      </linearGradient>
-    </defs>
-    <rect width="2048" height="2048" fill="url(#gg)"/>
-  </svg>`);
-
-  return sharp(bgGrad)
-    .composite([
-      { input: strip, left: 190, top: 1200 },
-      { input: stripFlipped, left: 0, top: 1500 },
-    ])
-    .png()
-    .toBuffer();
 }
 
 async function bakeLivery(overlayBuf, outFile) {
@@ -142,9 +143,9 @@ async function bakeLivery(overlayBuf, outFile) {
     const x = p % info.width;
     const y = (p - x) / info.width;
 
-    // Keep bright silver alloy wheel rims untouched for photorealism!
+    // Keep ALL 4 silver alloy wheel rims 100% pure metallic silver!
     const inWheelZone =
-      (y < 360 && (x < 390 || x > 1030)) ||
+      (y < 380 && (x < 400 || x > 1030)) ||
       (x < 360 && y >= 360 && y < 1180);
     if (inWheelZone) continue;
 
@@ -158,7 +159,6 @@ async function bakeLivery(overlayBuf, outFile) {
     const luma = (r + g + b) / 3;
     const sat = maxC - minC;
 
-    // Paint ONLY white/light-grey body panels; keep dark glass, tires, wipers & grilles intact!
     if (luma > 132 && sat < 36) {
       const w = Math.min(1, Math.max(0, (luma - 132) / 58));
       const shade = Math.min(1.06, luma / 228);
@@ -177,11 +177,21 @@ async function bakeLivery(overlayBuf, outFile) {
   console.log(outFile, Math.round(res.size / 1024), 'KB');
 }
 
+async function makeEmeraldThumb() {
+  // Hue-shift blue cutout smoothly to rich emerald teal for a matching thumbnail!
+  await sharp(BLUE_CUTOUT)
+    .modulate({ hue: -48, saturation: 1.08, brightness: 0.98 })
+    .webp({ quality: 90, alphaQuality: 95 })
+    .toFile('public/images/showroom/coach-emerald.webp');
+  console.log('public/images/showroom/coach-emerald.webp created');
+}
+
 async function run() {
   await fs.mkdir(OUT_DIR, { recursive: true });
   await bakeLivery(await sharp(makeBlueOverlay()).png().toBuffer(), `${OUT_DIR}/livery-blue.jpg`);
-  await bakeLivery(await buildGraphicOverlay(), `${OUT_DIR}/livery-graphic.jpg`);
+  await bakeLivery(await sharp(makeEmeraldOverlay()).png().toBuffer(), `${OUT_DIR}/livery-emerald.jpg`);
   await bakeLivery(await sharp(makeMaroonOverlay()).png().toBuffer(), `${OUT_DIR}/livery-maroon.jpg`);
+  await makeEmeraldThumb();
 }
 
 run().catch((err) => {

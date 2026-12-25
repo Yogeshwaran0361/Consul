@@ -25,9 +25,9 @@ const SHOWROOM_COACHES = [
     liveryUrl: '/models/textures/livery-blue.jpg',
   },
   {
-    id: 'graphic',
-    thumb: '/images/showroom/coach-graphic.webp',
-    liveryUrl: '/models/textures/livery-graphic.jpg',
+    id: 'emerald',
+    thumb: '/images/showroom/coach-emerald.webp',
+    liveryUrl: '/models/textures/livery-emerald.jpg',
   },
   {
     id: 'maroon',

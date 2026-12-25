@@ -89,7 +89,7 @@ export default function BusModel({
   useEffect(() => {
     const urls = [
       '/models/textures/livery-blue.jpg',
-      '/models/textures/livery-graphic.jpg',
+      '/models/textures/livery-emerald.jpg',
       '/models/textures/livery-maroon.jpg',
     ];
     urls.forEach((u) => {

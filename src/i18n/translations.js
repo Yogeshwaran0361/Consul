@@ -82,7 +82,7 @@ export const TRANSLATIONS = {
       },
       coaches: [
         { id: 'blue', label: 'Royal Blue', sub: 'Executive Edition' },
-        { id: 'graphic', label: 'Custom Graphic', sub: 'Art Edition' },
+        { id: 'emerald', label: 'Emerald Gold', sub: 'Luxury Teal Edition' },
         { id: 'maroon', label: 'Maroon Gold', sub: 'Luxury Edition' },
       ],
       switchLabel: 'Switch Bus',
@@ -106,14 +106,19 @@ export const TRANSLATIONS = {
           caption: 'Bold front fascia, wide visibility windshield and crisp headlamp array.',
         },
         {
-          label: '3D Cabin',
-          title: 'Inside The Passenger Cabin',
-          caption: 'Step inside the full aisle — drag anywhere to look around 360°.',
+          label: 'Conductor & Aisle',
+          title: 'Ticket Conductor In Action',
+          caption: 'Conductor walks down the center aisle issuing tickets to seated passengers.',
         },
         {
-          label: 'Seats',
-          title: '2+2 Reclining Comfort Seats',
-          caption: 'Plush seating rows, headrests, armrests and panoramic tinted windows.',
+          label: 'Passengers',
+          title: 'Comfortable Passenger Ride',
+          caption: 'Passengers relaxing in 2+2 reclining seats with passing highway lights outside.',
+        },
+        {
+          label: 'Driver',
+          title: 'Driver At The Wheel',
+          caption: 'Front cockpit view with glowing gauges and the driver smoothly steering along the road.',
         },
         {
           label: 'Ceiling LEDs',
@@ -499,7 +504,7 @@ export const TRANSLATIONS = {
       },
       coaches: [
         { id: 'blue', label: 'ராயல் நீலம்', sub: 'கிளாசிக் வடிவம்' },
-        { id: 'graphic', label: 'ஆர்ட் டிசைன்', sub: 'ஸ்பெஷல் வடிவம்' },
+        { id: 'emerald', label: 'மரகத கோல்டு', sub: 'அழகான டீல் வடிவம்' },
         { id: 'maroon', label: 'மெரூன் கோல்டு', sub: 'லக்சுரி வடிவம்' },
       ],
       switchLabel: 'வண்டி மாத்தலாம்',
@@ -523,14 +528,19 @@ export const TRANSLATIONS = {
           caption: 'அகலமான முன்பக்கக் கண்ணாடியும் பிரகாசமான முகப்பு அமைப்பும்.',
         },
         {
-          label: 'உட்புறம்',
-          title: 'பயணிகள் உட்புற அறை',
-          caption: 'உள்ளே நின்னு பாக்குற மாதிரி 3D காட்சி — விரலால் சுத்திப் பாருங்க.',
+          label: 'நடத்துநர்',
+          title: 'டிக்கெட் கொடுக்கும் நடத்துநர்',
+          caption: 'நடுப் பாதையில் நடந்து சென்று பயணிகளுக்கு டிக்கெட் கொடுக்கும் காட்சி.',
         },
         {
-          label: 'சீட்கள்',
-          title: 'சொகுசான 2+2 சீட்கள்',
-          caption: 'வசதியான இருக்கைகள், ஹெட்ரெஸ்ட் மற்றும் அகலமான பக்கவாட்டுக் கண்ணாடி.',
+          label: 'பயணிகள்',
+          title: 'சொகுசா பயணிக்கும் மக்கள்',
+          caption: 'வசதியான 2+2 சீட்களில் பயணிகள் அமர்ந்து வெளியிலுள்ள விளக்குகளைப் பார்த்துச் செல்லும் காட்சி.',
+        },
+        {
+          label: 'ஓட்டுநர்',
+          title: 'வண்டி ஓட்டும் டிரைவர்',
+          caption: 'முன்பக்க டேஷ்போர்டு, ஸ்டீயரிங் பிடித்து சாலையில் வண்டி ஓட்டும் நேரடி 3D காட்சி.',
         },
         {
           label: 'விளக்குகள்',

@@ -62,8 +62,8 @@ export default function Bus3DScene({
           dpr={isMobile ? [1, 1.25] : [1, 1.75]}
           frameloop={inView ? 'always' : 'demand'}
           camera={{
-            position: isMobile ? [8.4, 2.7, 7.8] : cameraPos,
-            fov: isMobile ? 42 : 34,
+            position: isMobile ? [10.4, 3.0, 9.6] : cameraPos,
+            fov: isMobile ? 44 : 34,
             near: 0.2,
             far: 80,
           }}
@@ -128,8 +128,8 @@ export default function Bus3DScene({
                 enablePan={false}
                 enableDamping
                 dampingFactor={0.07}
-                minDistance={5.2}
-                maxDistance={13.5}
+                minDistance={isMobile ? 6.6 : 5.2}
+                maxDistance={15.5}
                 minPolarAngle={0.28}
                 maxPolarAngle={Math.PI / 2 - 0.04}
                 onStart={() => onUserInteract?.()}
@@ -137,7 +137,7 @@ export default function Bus3DScene({
               <CinematicCameraRig
                 targetPos={
                   isMobile
-                    ? [cameraPos[0] * 1.25, Math.max(cameraPos[1], 2.2), cameraPos[2] * 1.25]
+                    ? [cameraPos[0] * 1.48, Math.max(cameraPos[1] * 1.15, 2.5), cameraPos[2] * 1.48]
                     : cameraPos
                 }
                 targetLook={cameraTarget}

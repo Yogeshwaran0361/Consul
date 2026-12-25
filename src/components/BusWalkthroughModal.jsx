@@ -12,6 +12,7 @@ const TOUR_KEYFRAMES = [
   { id: 'front', mode: 'exterior', from: { scale: 1.28, x: '-14%' }, to: { scale: 1.5, x: '-20%' } },
   { id: 'cabin', mode: 'interior', shot: 'cabin' },
   { id: 'seats', mode: 'interior', shot: 'seats' },
+  { id: 'driver', mode: 'interior', shot: 'driver' },
   { id: 'ceiling', mode: 'interior', shot: 'ceiling' },
 ];
 
@@ -139,7 +140,7 @@ export default function BusWalkthroughModal({
           </div>
 
           {/* Story Progress Bar */}
-          <div className="grid grid-cols-5 gap-1.5 px-4 sm:px-7 pt-3">
+          <div className="grid grid-cols-6 gap-1.5 px-4 sm:px-7 pt-3">
             {TOUR_KEYFRAMES.map((frame, idx) => (
               <button
                 key={frame.id}
