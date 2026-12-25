@@ -16,7 +16,7 @@ export default function OwnerSection({ onOpenOwnerPage }) {
   return (
     <section
       id="owner"
-      className="relative overflow-x-clip bg-[#101318] py-20 sm:py-28 lg:py-32"
+      className="relative overflow-x-clip bg-[#101318] py-14 sm:py-24 lg:py-28"
     >
       <div
         aria-hidden="true"
@@ -31,7 +31,7 @@ export default function OwnerSection({ onOpenOwnerPage }) {
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
           {/* Portrait Frame */}
           <div className="lg:col-span-5 flex justify-center lg:justify-start">
-            <div className="relative w-full max-w-[380px]">
+            <div className="relative w-full max-w-[240px] sm:max-w-[300px] lg:max-w-[350px]">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -inset-3 rounded-[30px] border border-[#D9A441]/25 bg-gradient-to-br from-[#D9A441]/12 via-transparent to-transparent"

@@ -111,7 +111,7 @@ export default function OwnerPage({ onBack }) {
             className="grid grid-cols-1 items-center gap-10 md:grid-cols-12 rounded-[28px] border border-white/12 bg-[#101318]/85 p-6 sm:p-10 shadow-[0_32px_90px_rgba(0,0,0,0.72)] backdrop-blur-md"
           >
             {/* Large Crisp Owner Portrait */}
-            <div className="md:col-span-5">
+            <div className="md:col-span-5 mx-auto w-full max-w-[240px] sm:max-w-[300px] md:max-w-none">
               <div className="overflow-hidden rounded-2xl border border-[#D9A441]/30 bg-[#07090C] shadow-[0_20px_60px_rgba(0,0,0,0.65)]">
                 <img
                   src={BUSINESS.owner.photo}
