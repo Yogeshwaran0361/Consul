@@ -20,7 +20,8 @@ import SceneFallback from './SceneFallback';
 export default function Bus3DScene({
   mode = 'interactive', // 'interactive' | 'scroll' | 'hero'
   lightingMode = 'signature',
-  paintTint = '#FFFFFF',
+  liveryUrl = '/models/textures/livery-blue.jpg',
+  spinKey = 0,
   cameraPos = [6.4, 2.25, 6.0],
   cameraTarget = [0, 1.1, 0],
   presetActive = false,
@@ -90,7 +91,11 @@ export default function Bus3DScene({
           />
 
           <Suspense fallback={null}>
-            <BusModel paintTint={paintTint} castShadow={!isMobile} />
+            <BusModel
+              liveryUrl={liveryUrl}
+              spinKey={spinKey}
+              castShadow={!isMobile}
+            />
           </Suspense>
 
           <BusShowroomFloor mode={lightingMode} roadSpeed={roadSpeed} />

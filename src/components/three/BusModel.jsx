@@ -1,21 +1,30 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import { MODEL_PATH } from './sceneConfig';
 
 /**
- * Loads the verified CC0 Coach Tour Bus GLB model locally, normalizes scale/origin
- * so wheels rest flush on y = 0 with length ~7.2 units, and supports conceptual
- * body tint customization without touching the original cached GLTF.
+ * Loads the verified CC0 Coach Tour Bus GLB locally, normalizes scale/origin
+ * so wheels rest flush on y = 0, applies the selected custom livery UV texture
+ * (Royal Blue / Custom Graphic / Maroon Gold), and performs a smooth 3D spin
+ * transition whenever the user switches buses!
  */
-export default function BusModel({ paintTint = '#FFFFFF', castShadow = true }) {
+export default function BusModel({
+  liveryUrl = '/models/textures/livery-blue.jpg',
+  spinKey = 0,
+  castShadow = true,
+}) {
   const gltf = useGLTF(MODEL_PATH);
+  const groupRef = useRef(null);
+  const appliedUrlRef = useRef(liveryUrl);
+  const texCacheRef = useRef(new Map());
+  const spinRef = useRef({ active: false, progress: 0, startKey: spinKey, swapped: false });
 
   const { sceneClone, baseMaterials } = useMemo(() => {
     const clone = gltf.scene.clone(true);
     const mats = [];
 
-    // Compute raw bounds to normalize consistently
     const box = new THREE.Box3().setFromObject(clone);
     const size = new THREE.Vector3();
     const center = new THREE.Vector3();
@@ -39,7 +48,8 @@ export default function BusModel({ paintTint = '#FFFFFF', castShadow = true }) {
         child.receiveShadow = true;
         if (child.material) {
           const mat = child.material.clone();
-          mat.envMapIntensity = 1.1;
+          mat.envMapIntensity = 1.15;
+          mat.color.set('#FFFFFF');
           mat.needsUpdate = true;
           child.material = mat;
           mats.push(mat);
@@ -50,22 +60,117 @@ export default function BusModel({ paintTint = '#FFFFFF', castShadow = true }) {
     return { sceneClone: clone, baseMaterials: mats };
   }, [gltf, castShadow]);
 
-  // Apply conceptual tint safely
-  useEffect(() => {
-    const color = new THREE.Color(paintTint);
-    baseMaterials.forEach((mat) => {
-      if (mat.color) mat.color.copy(color);
+  // Helper to load & cache a livery texture with exact glTF flipY=false orientation
+  const loadTexture = (url) => {
+    if (texCacheRef.current.has(url)) {
+      return Promise.resolve(texCacheRef.current.get(url));
+    }
+    return new Promise((resolve, reject) => {
+      const loader = new THREE.TextureLoader();
+      loader.load(
+        url,
+        (tex) => {
+          tex.flipY = false;
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.anisotropy = 4;
+          tex.needsUpdate = true;
+          texCacheRef.current.set(url, tex);
+          resolve(tex);
+        },
+        undefined,
+        reject
+      );
     });
-  }, [paintTint, baseMaterials]);
+  };
 
-  // Dispose cloned materials on unmount
+  // Preload all 3 custom liveries once on mount for instantaneous switching
   useEffect(() => {
+    const urls = [
+      '/models/textures/livery-blue.jpg',
+      '/models/textures/livery-graphic.jpg',
+      '/models/textures/livery-maroon.jpg',
+    ];
+    urls.forEach((u) => {
+      loadTexture(u).catch(() => {});
+    });
+
     return () => {
+      texCacheRef.current.forEach((t) => t.dispose());
+      texCacheRef.current.clear();
       baseMaterials.forEach((mat) => mat.dispose());
     };
   }, [baseMaterials]);
 
-  return <primitive object={sceneClone} />;
+  // Apply initial texture immediately & trigger smooth 360° 3D spin on switch
+  useEffect(() => {
+    let cancelled = false;
+    if (spinKey !== spinRef.current.startKey) {
+      spinRef.current = {
+        active: true,
+        progress: 0,
+        startKey: spinKey,
+        swapped: false,
+      };
+      appliedUrlRef.current = liveryUrl;
+      // Texture swaps smoothly halfway through the spin inside useFrame
+      loadTexture(liveryUrl).catch(() => {});
+    } else {
+      appliedUrlRef.current = liveryUrl;
+      loadTexture(liveryUrl)
+        .then((tex) => {
+          if (cancelled) return;
+          baseMaterials.forEach((mat) => {
+            mat.map = tex;
+            mat.needsUpdate = true;
+          });
+        })
+        .catch(() => {});
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [liveryUrl, spinKey, baseMaterials]);
+
+  // Smooth 3D turntable spin when switching buses
+  useFrame((_, rawDelta) => {
+    const s = spinRef.current;
+    if (!s.active || !groupRef.current) return;
+
+    const delta = Math.min(rawDelta, 0.05);
+    s.progress = Math.min(1, s.progress + delta * 1.15);
+
+    // Cubic ease-in-out full 360° spin
+    const t = s.progress;
+    const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    groupRef.current.rotation.y = eased * Math.PI * 2;
+
+    // Slight dramatic lift/settle peak mid-spin
+    groupRef.current.position.y = Math.sin(eased * Math.PI) * 0.14;
+
+    // Swap livery texture right at peak turn speed
+    if (t >= 0.42 && !s.swapped) {
+      s.swapped = true;
+      const tex = texCacheRef.current.get(appliedUrlRef.current);
+      if (tex) {
+        baseMaterials.forEach((mat) => {
+          mat.map = tex;
+          mat.needsUpdate = true;
+        });
+      }
+    }
+
+    if (t >= 1) {
+      s.active = false;
+      groupRef.current.rotation.y = 0;
+      groupRef.current.position.y = 0;
+    }
+  });
+
+  return (
+    <group ref={groupRef}>
+      <primitive object={sceneClone} />
+    </group>
+  );
 }
 
 useGLTF.preload(MODEL_PATH);

@@ -26,11 +26,11 @@ export const TRANSLATIONS = {
       scroll: 'Scroll',
     },
     showroom: {
-      eyebrow: 'Interactive 3D-Perspective Bus Showcase',
+      eyebrow: 'Interactive 360° 3D Coach',
       heading: 'The 3D Bus',
       headingGold: 'Experience.',
       subtitle:
-        'Switch between three signature coach editions, tilt in 3D perspective, and explore lighting moods. Authentic sold customer buses appear in the photography galleries below.',
+        'Drag to rotate the 3D coach a full 360° around. Switch between all three custom bus editions to watch it spin in 3D and apply each design live.',
       scrollDirector: 'Scroll Director',
       explore360: 'Explore 360°',
       chapterPrefix: 'Chapter',
@@ -76,9 +76,9 @@ export const TRANSLATIONS = {
       ],
       views: {
         threeQuarter: '3/4 View',
-        closeup: 'Close Up',
-        low: 'Low Angle',
-        wide: 'Wide View',
+        front: 'Front',
+        side: 'Side',
+        rear: 'Rear',
       },
       coaches: [
         { id: 'blue', label: 'Royal Blue', sub: 'Executive Edition' },
@@ -88,7 +88,7 @@ export const TRANSLATIONS = {
       switchLabel: 'Switch Bus',
       prevBus: 'Previous bus',
       nextBus: 'Next bus',
-      dragHint: 'Move or swipe to tilt in 3D',
+      dragHint: 'Drag to spin 360° around the coach',
       conceptualNote: 'Conceptual bus showcase illustrations',
       lighting: {
         signature: 'Signature Sabari',
@@ -411,11 +411,11 @@ export const TRANSLATIONS = {
       scroll: 'கீழே பார்க்க',
     },
     showroom: {
-      eyebrow: 'சிறப்பு 3D பேருந்து காட்சி',
+      eyebrow: '360° 3D பேருந்து காட்சி',
       heading: '3D பேருந்து',
       headingGold: 'அனுபவம்.',
       subtitle:
-        'மூணு அழகான பேருந்து டிசைன்களை மாத்தி மாத்திப் பாருங்க, 3D கோணத்திலும் வெளிச்சத்திலும் சுத்திப் பார்க்கலாம். நாங்க உண்மையா முடிச்சுக் கொடுத்த கஸ்டமர் பேருந்து போட்டோக்கள் கீழே இருக்கு.',
+        'கை விரலாலேயே இந்த 3D பேருந்தை முழு 360° சுத்திப் பாருங்க. கீழே இருக்கிற மூணு டிசைன்களில் எதைத் தொட்டாலும் வண்டி 3D-ல சுத்திப் புது நிறத்துக்கு மாறும்.',
       scrollDirector: 'தானாக சுற்றும்',
       explore360: 'சுத்திப் பாருங்க 360°',
       chapterPrefix: 'பகுதி',
@@ -461,9 +461,9 @@ export const TRANSLATIONS = {
       ],
       views: {
         threeQuarter: 'முக்கால் கோணம்',
-        closeup: 'நெருக்கமா',
-        low: 'கீழ் கோணம்',
-        wide: 'முழு காட்சி',
+        front: 'முன்பக்கம்',
+        side: 'பக்கவாட்டு',
+        rear: 'பின்பக்கம்',
       },
       coaches: [
         { id: 'blue', label: 'ராயல் நீலம்', sub: 'கிளாசிக் வடிவம்' },
@@ -473,7 +473,7 @@ export const TRANSLATIONS = {
       switchLabel: 'வண்டி மாத்தலாம்',
       prevBus: 'முந்தைய வண்டி',
       nextBus: 'அடுத்த வண்டி',
-      dragHint: 'தள்ளிப் பார்த்தா 3D-ல ஆடும்',
+      dragHint: 'விரலால் இழுத்து 360° சுத்திப் பாருங்க',
       conceptualNote: 'மாதிரி பேருந்து வடிவ காட்சிகள்',
       lighting: {
         signature: 'சபரி ஸ்டைல்',
