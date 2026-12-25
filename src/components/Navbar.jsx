@@ -84,23 +84,12 @@ export default function Navbar({ onNavigate }) {
             className="group flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441] rounded-md"
             aria-label={BUSINESS.name}
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#D9A441]/40 bg-[#11151B]/90 text-[#D9A441] transition-colors group-hover:border-[#D9A441] group-hover:bg-[#D9A441]/10">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.9"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="w-5 h-5"
-                aria-hidden="true"
-              >
-                <rect x="4" y="4" width="16" height="14" rx="3" />
-                <path d="M4 12h16" />
-                <circle cx="8" cy="15" r="1" fill="currentColor" />
-                <circle cx="16" cy="15" r="1" fill="currentColor" />
-                <path d="M7 18v2M17 18v2" />
-              </svg>
+            <div className="h-9 w-9 overflow-hidden rounded-lg border border-[#D9A441]/45 bg-[#052C1B] transition-all group-hover:border-[#D9A441] group-hover:scale-105 shrink-0">
+              <img
+                src="/icon-192x192.png"
+                alt="Sri Sabari Bus Consulting logo"
+                className="h-full w-full object-cover"
+              />
             </div>
             <div className="leading-none">
               <span className="block font-display text-sm sm:text-base font-bold tracking-[0.18em] text-[#F5F3EE]">
