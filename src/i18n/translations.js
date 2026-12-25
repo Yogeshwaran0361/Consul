@@ -88,7 +88,39 @@ export const TRANSLATIONS = {
       switchLabel: 'Switch Bus',
       prevBus: 'Previous bus',
       nextBus: 'Next bus',
-      dragHint: 'Drag to spin 360° around the coach',
+      dragHint: 'Drag to spin 360° · Tap bus for interior tour',
+      tapHint: 'Tap bus to enter 3D interior seats',
+      openTourBtn: 'Interior & Motion Tour',
+      interiorBadge: 'Conceptual 3D Interior Preview',
+      playTour: 'Auto Tour',
+      pauseTour: 'Pause',
+      tourSteps: [
+        {
+          label: 'Exterior',
+          title: 'Full Coach Design',
+          caption: 'Sweeping exterior livery and balanced commercial coach proportions.',
+        },
+        {
+          label: 'Front View',
+          title: 'Headlights & Windshield',
+          caption: 'Bold front fascia, wide visibility windshield and crisp headlamp array.',
+        },
+        {
+          label: '3D Cabin',
+          title: 'Inside The Passenger Cabin',
+          caption: 'Step inside the full aisle — drag anywhere to look around 360°.',
+        },
+        {
+          label: 'Seats',
+          title: '2+2 Reclining Comfort Seats',
+          caption: 'Plush seating rows, headrests, armrests and panoramic tinted windows.',
+        },
+        {
+          label: 'Ceiling LEDs',
+          title: 'Ambient Lighting & Racks',
+          caption: 'Overhead luggage bays framed by soft illuminated cabin light strips.',
+        },
+      ],
       conceptualNote: 'Conceptual bus showcase illustrations',
       lighting: {
         signature: 'Signature Sabari',
@@ -473,7 +505,39 @@ export const TRANSLATIONS = {
       switchLabel: 'வண்டி மாத்தலாம்',
       prevBus: 'முந்தைய வண்டி',
       nextBus: 'அடுத்த வண்டி',
-      dragHint: 'விரலால் இழுத்து 360° சுத்திப் பாருங்க',
+      dragHint: 'சுத்த 360° இழுங்க · உள்ளே பார்க்க வண்டியைத் தட்டுங்க',
+      tapHint: 'வண்டியைத் தட்டினா உள்ளே 3D சீட் காட்சி திறக்கும்',
+      openTourBtn: 'உள்ளே & முழு டூர்',
+      interiorBadge: 'மாதிரி 3D உட்புறக் காட்சி',
+      playTour: 'தானாக ஓட்டு',
+      pauseTour: 'நிறுத்து',
+      tourSteps: [
+        {
+          label: 'வெளிப்பக்கம்',
+          title: 'முழு பேருந்து தோற்றம்',
+          caption: 'கம்பீரமான வெளிப்புற வண்ண அமைப்பும் முழு நீள வடிவமும்.',
+        },
+        {
+          label: 'முன்பக்கம்',
+          title: 'லைட்ஸ் & கண்ணாடி',
+          caption: 'அகலமான முன்பக்கக் கண்ணாடியும் பிரகாசமான முகப்பு அமைப்பும்.',
+        },
+        {
+          label: 'உட்புறம்',
+          title: 'பயணிகள் உட்புற அறை',
+          caption: 'உள்ளே நின்னு பாக்குற மாதிரி 3D காட்சி — விரலால் சுத்திப் பாருங்க.',
+        },
+        {
+          label: 'சீட்கள்',
+          title: 'சொகுசான 2+2 சீட்கள்',
+          caption: 'வசதியான இருக்கைகள், ஹெட்ரெஸ்ட் மற்றும் அகலமான பக்கவாட்டுக் கண்ணாடி.',
+        },
+        {
+          label: 'விளக்குகள்',
+          title: 'சீலிங் LED & லக்கேஜ் ரேக்',
+          caption: 'மேலே இருக்கும் பொருள் வைக்கும் இடமும் அழகான விளக்கு அலங்காரமும்.',
+        },
+      ],
       conceptualNote: 'மாதிரி பேருந்து வடிவ காட்சிகள்',
       lighting: {
         signature: 'சபரி ஸ்டைல்',

@@ -26,6 +26,7 @@ export default function Bus3DScene({
   cameraTarget = [0, 1.1, 0],
   presetActive = false,
   onUserInteract,
+  onBusTap,
   scrollProgressRef,
   roadSpeed = 0,
   sweepActive = false,
@@ -95,6 +96,7 @@ export default function Bus3DScene({
               liveryUrl={liveryUrl}
               spinKey={spinKey}
               castShadow={!isMobile}
+              onBusTap={onBusTap}
             />
           </Suspense>
 

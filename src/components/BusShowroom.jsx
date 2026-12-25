@@ -5,11 +5,13 @@ import {
   Compass,
   Maximize2,
   Minimize2,
+  Play,
   RotateCcw,
 } from 'lucide-react';
 import { CAMERA_VIEWS, LIGHTING_MODES } from './three/sceneConfig';
 import { useAdaptive3D } from './three/PerformanceAdaptiveScene';
 import SceneFallback from './three/SceneFallback';
+import BusWalkthroughModal from './BusWalkthroughModal';
 import GoldenSparkleText from './motion/GoldenSparkleText';
 import TypewriterText from './motion/TypewriterText';
 import { useLanguage } from '../context/LanguageContext';
@@ -53,6 +55,7 @@ export default function BusShowroom() {
   const [presetActive, setPresetActive] = useState(true);
   const [lightingMode, setLightingMode] = useState('signature');
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [tourOpen, setTourOpen] = useState(false);
 
   const activeCoach = SHOWROOM_COACHES[coachIdx];
   const activeCoachCopy = t.showroom.coaches[coachIdx] || t.showroom.coaches[0];
@@ -174,6 +177,7 @@ export default function BusShowroom() {
                   cameraTarget={activeView.target}
                   presetActive={presetActive}
                   onUserInteract={() => setPresetActive(false)}
+                  onBusTap={() => setTourOpen(true)}
                   isMobile={isMobile}
                   inView={inView}
                 />
@@ -227,8 +231,18 @@ export default function BusShowroom() {
               </div>
             </div>
 
-            <div className="pointer-events-none absolute bottom-3.5 left-4 rounded-full border border-white/[0.08] bg-[#07090C]/70 px-3 py-1 text-[10px] font-medium tracking-[0.12em] text-[#A5A5A5] uppercase backdrop-blur-md">
-              {t.showroom.conceptualNote} &middot; 360° 3D
+            <div className="pointer-events-none absolute bottom-3.5 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
+              <span className="rounded-full border border-white/[0.08] bg-[#07090C]/70 px-3 py-1 text-[10px] font-medium tracking-[0.12em] text-[#A5A5A5] uppercase backdrop-blur-md">
+                {t.showroom.tapHint}
+              </span>
+              <button
+                type="button"
+                onClick={() => setTourOpen(true)}
+                className="pointer-events-auto inline-flex min-h-[38px] items-center gap-2 rounded-full bg-[#D9A441] px-4 py-1.5 text-[11px] font-bold tracking-[0.1em] uppercase text-[#07090C] shadow-[0_8px_24px_rgba(217,164,65,0.4)] transition-colors hover:bg-[#FFE4A1]"
+              >
+                <Play className="h-3.5 w-3.5 fill-current" />
+                <span>{t.showroom.openTourBtn}</span>
+              </button>
             </div>
           </div>
 
@@ -331,6 +345,15 @@ export default function BusShowroom() {
           </div>
         </div>
       </div>
+
+      {/* Interactive 3D Cabin Interior & Automatic Motion-Video Walkthrough */}
+      <BusWalkthroughModal
+        open={tourOpen}
+        coaches={SHOWROOM_COACHES}
+        coachIdx={coachIdx}
+        onSelectCoach={switchToCoach}
+        onClose={() => setTourOpen(false)}
+      />
     </section>
   );
 }

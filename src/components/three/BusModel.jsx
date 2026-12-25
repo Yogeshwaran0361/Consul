@@ -14,9 +14,11 @@ export default function BusModel({
   liveryUrl = '/models/textures/livery-blue.jpg',
   spinKey = 0,
   castShadow = true,
+  onBusTap,
 }) {
   const gltf = useGLTF(MODEL_PATH);
   const groupRef = useRef(null);
+  const pointerDownRef = useRef(null);
   const appliedUrlRef = useRef(liveryUrl);
   const texCacheRef = useRef(new Map());
   const spinRef = useRef({ active: false, progress: 0, startKey: spinKey, swapped: false });
@@ -167,7 +169,24 @@ export default function BusModel({
   });
 
   return (
-    <group ref={groupRef}>
+    <group
+      ref={groupRef}
+      onPointerDown={(e) => {
+        pointerDownRef.current = { x: e.clientX, y: e.clientY, time: Date.now() };
+      }}
+      onPointerUp={(e) => {
+        const start = pointerDownRef.current;
+        pointerDownRef.current = null;
+        if (!start) return;
+        const dx = e.clientX - start.x;
+        const dy = e.clientY - start.y;
+        const dt = Date.now() - start.time;
+        // True tap/click (NOT a 360° drag rotation!) opens interior & full motion tour
+        if (dx * dx + dy * dy < 81 && dt < 360) {
+          onBusTap?.();
+        }
+      }}
+    >
       <primitive object={sceneClone} />
     </group>
   );
