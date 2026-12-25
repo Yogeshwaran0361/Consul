@@ -7,6 +7,7 @@ dist-ssr/
 
 # Local raw source archive & extracted duplicates (optimized WebPs are in public/images/buses/)
 *.zip
+IV.mp4
 _extracted_images/
 _extracted_sold_buses/
 

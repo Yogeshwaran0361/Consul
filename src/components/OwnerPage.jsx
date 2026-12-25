@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowLeft, ArrowUpRight, Award, MapPin, Phone } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Award, MapPin, Phone, Play, Video } from 'lucide-react';
 import { BUSINESS, getWhatsAppUrl } from '../config/business';
 import { useLanguage } from '../context/LanguageContext';
 import GoldenSparkleText from './motion/GoldenSparkleText';
@@ -12,6 +12,15 @@ import { FacebookIcon, InstagramIcon, WhatsAppIcon } from './Icons';
  */
 export default function OwnerPage({ onBack }) {
   const { t, lang, setLang } = useLanguage();
+  const [playing, setPlaying] = useState(false);
+  const videoRef = useRef(null);
+
+  const handlePlay = () => {
+    setPlaying(true);
+    requestAnimationFrame(() => {
+      videoRef.current?.play().catch(() => {});
+    });
+  };
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -211,6 +220,72 @@ export default function OwnerPage({ onBack }) {
               </div>
             </div>
           </motion.div>
+
+          {/* Direct Speaking Video Showcase */}
+          <motion.section
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-8 rounded-[28px] border border-white/12 bg-[#101318]/85 p-6 sm:p-10 shadow-[0_28px_80px_rgba(0,0,0,0.65)] backdrop-blur-md"
+          >
+            <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
+              <div className="md:col-span-5 mx-auto w-full max-w-[250px] sm:max-w-[280px] md:max-w-[300px]">
+                <div className="relative overflow-hidden rounded-2xl border border-[#D9A441]/35 bg-[#07090C] shadow-[0_20px_60px_rgba(0,0,0,0.65)] aspect-[9/16]">
+                  <video
+                    ref={videoRef}
+                    src={BUSINESS.owner.video}
+                    poster={BUSINESS.owner.videoPoster}
+                    controls={playing}
+                    playsInline
+                    preload="metadata"
+                    onEnded={() => setPlaying(false)}
+                    onPlay={() => setPlaying(true)}
+                    className="h-full w-full object-cover"
+                    aria-label={t.owner.videoTitle}
+                  />
+                  {!playing && (
+                    <button
+                      type="button"
+                      onClick={handlePlay}
+                      className="group absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-t from-[#07090C]/85 via-[#07090C]/20 to-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441]"
+                      aria-label={t.owner.watchVideo}
+                    >
+                      <span className="flex h-16 w-16 items-center justify-center rounded-full border border-[#FFE4A1]/60 bg-[#D9A441] text-[#07090C] shadow-[0_12px_34px_rgba(217,164,65,0.5)] transition-transform duration-300 group-hover:scale-110">
+                        <Play className="ml-1 h-7 w-7 fill-current" />
+                      </span>
+                      <span className="mt-3.5 inline-flex items-center gap-1.5 rounded-full border border-[#D9A441]/45 bg-[#07090C]/80 px-3.5 py-1.5 text-[10px] font-bold tracking-[0.16em] text-[#FFE4A1] uppercase backdrop-blur-md">
+                        <Video className="h-3.5 w-3.5 text-[#D9A441]" />
+                        <span>
+                          {t.owner.videoTab} · {BUSINESS.owner.videoDuration}
+                        </span>
+                      </span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="md:col-span-7 text-center md:text-left">
+                <p className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.26em] text-[#D9A441] uppercase">
+                  <Video className="h-3.5 w-3.5" />
+                  <span>{t.owner.videoTab}</span>
+                </p>
+                <h2 className="mt-3 font-display text-2xl sm:text-3xl font-bold text-[#F5F3EE]">
+                  {t.owner.videoTitle}
+                </h2>
+                <p className="mt-3 text-[15px] sm:text-base leading-relaxed text-[#A5A5A5]">
+                  {t.owner.videoCaption}
+                </p>
+                <button
+                  type="button"
+                  onClick={handlePlay}
+                  className="mt-6 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#D9A441] px-6 py-3 text-xs font-bold tracking-[0.12em] uppercase text-[#07090C] transition-colors hover:bg-[#FFE4A1]"
+                >
+                  <Play className="h-4 w-4 fill-current" />
+                  <span>{t.owner.watchVideo}</span>
+                </button>
+              </div>
+            </div>
+          </motion.section>
         </div>
       </main>
     </div>

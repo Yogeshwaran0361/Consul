@@ -377,6 +377,12 @@ export const TRANSLATIONS = {
       viewProfile: 'View Owner Page',
       chatBtn: 'Message K. Sabari',
       backHome: 'Back to Home',
+      videoTab: 'Video Message',
+      photoTab: 'Photo',
+      watchVideo: 'Watch Owner Message',
+      videoTitle: 'Direct Message from K. Sabari, DME',
+      videoCaption:
+        'Mofussil, spare, idle, school & college bus buying and selling consultancy across Tamil Nadu.',
     },
     contact: {
       eyebrow: 'Direct Contact',
@@ -801,6 +807,12 @@ export const TRANSLATIONS = {
       viewProfile: 'உரிமையாளர் பக்கம் பார்க்க',
       chatBtn: 'K. Sabari-க்கு மெசேஜ்',
       backHome: 'முகப்புக்குத் திரும்ப',
+      videoTab: 'வீடியோ செய்தி',
+      photoTab: 'போட்டோ',
+      watchVideo: 'உரிமையாளர் பேசுவதைக் கேளுங்க',
+      videoTitle: 'K. Sabari, DME நேரடிச் செய்தி',
+      videoCaption:
+        'தமிழ்நாடு முழுக்க மொப்சல், ஸ்பேர், ஐடில் மற்றும் பள்ளி-கல்லூரி பேருந்து வாங்க, விற்க நேரடி ஆலோசனை.',
     },
     contact: {
       eyebrow: 'நேரடி தொடர்பு',
