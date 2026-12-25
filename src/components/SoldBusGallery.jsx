@@ -6,22 +6,33 @@ import { useLanguage } from '../context/LanguageContext';
 import GoldenSparkleText from './motion/GoldenSparkleText';
 
 const INITIAL_VISIBLE = 6;
+const LOAD_STEP = 18;
 
 export default function SoldBusGallery({ onOpenBus }) {
   const { t } = useLanguage();
   const [filter, setFilter] = useState('all');
-  const [showAll, setShowAll] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
 
   const filtered = useMemo(() => {
     if (filter === 'all') return SOLD_BUSES;
     return SOLD_BUSES.filter((b) => b.filterGroup === filter);
   }, [filter]);
 
-  const displayed = showAll || filter !== 'all'
-    ? filtered
-    : filtered.slice(0, INITIAL_VISIBLE);
+  const counts = useMemo(() => {
+    const map = { all: SOLD_BUSES.length };
+    for (const b of SOLD_BUSES) {
+      map[b.filterGroup] = (map[b.filterGroup] || 0) + 1;
+    }
+    return map;
+  }, []);
 
-  const hasMore = filter === 'all' && filtered.length > INITIAL_VISIBLE;
+  const displayed = filtered.slice(0, visibleCount);
+  const remaining = Math.max(0, filtered.length - visibleCount);
+
+  const handleFilterChange = (nextFilter) => {
+    setFilter(nextFilter);
+    setVisibleCount(INITIAL_VISIBLE);
+  };
 
   return (
     <section
@@ -37,7 +48,7 @@ export default function SoldBusGallery({ onOpenBus }) {
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-[11px] font-semibold tracking-[0.28em] text-[#D9A441] uppercase">
-              {t.archive.eyebrow}
+              {t.archive.eyebrow} &middot; {SOLD_BUSES.length}
             </p>
             <h2 className="mt-3 font-display font-bold uppercase tracking-[-0.025em] leading-[1.08] text-[clamp(2rem,4.4vw,3.6rem)] text-[#F5F3EE]">
               {t.archive.heading}{' '}
@@ -63,7 +74,7 @@ export default function SoldBusGallery({ onOpenBus }) {
                   type="button"
                   role="tab"
                   aria-selected={active}
-                  onClick={() => setFilter(tab.id)}
+                  onClick={() => handleFilterChange(tab.id)}
                   className={`relative shrink-0 min-h-[40px] rounded-full px-4 py-2 text-xs font-medium transition-colors ${
                     active
                       ? 'text-[#07090C]'
@@ -79,7 +90,10 @@ export default function SoldBusGallery({ onOpenBus }) {
                     />
                   )}
                   <span className="relative z-10 whitespace-nowrap">
-                    {t.archive.filters[tab.id] || tab.label}
+                    {t.archive.filters[tab.id] || tab.label}{' '}
+                    <span className="opacity-70 tabular-nums">
+                      ({counts[tab.id] || 0})
+                    </span>
                   </span>
                 </button>
               );
@@ -97,10 +111,10 @@ export default function SoldBusGallery({ onOpenBus }) {
               <motion.article
                 key={bus.id}
                 layout
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               >
                 <button
                   type="button"
@@ -112,7 +126,7 @@ export default function SoldBusGallery({ onOpenBus }) {
                   <div className="relative aspect-[4/4.25] w-full overflow-hidden rounded-2xl bg-[#07090C]">
                     <img
                       src={bus.images[0].thumb}
-                      srcSet={`${bus.images[0].thumb} 640w, ${bus.images[0].src} 1200w`}
+                      srcSet={`${bus.images[0].thumb} 540w, ${bus.images[0].src} 1080w`}
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       alt={bus.images[0].alt}
                       loading="lazy"
@@ -124,8 +138,8 @@ export default function SoldBusGallery({ onOpenBus }) {
                   </div>
 
                   <div className="mt-3 flex items-baseline justify-between gap-3">
-                    <div>
-                      <h3 className="font-display text-lg font-semibold text-[#F5F3EE] group-hover:text-[#FFE4A1] transition-colors">
+                    <div className="min-w-0">
+                      <h3 className="truncate font-display text-lg font-semibold text-[#F5F3EE] group-hover:text-[#FFE4A1] transition-colors">
                         {bus.title}
                       </h3>
                       <p className="text-xs text-[#A5A5A5]">
@@ -144,25 +158,46 @@ export default function SoldBusGallery({ onOpenBus }) {
           </AnimatePresence>
         </motion.div>
 
-        {/* Functional Expand / Collapse Toggle */}
-        {hasMore && (
-          <div className="mt-12 text-center">
-            <button
-              type="button"
-              onClick={() => setShowAll((prev) => !prev)}
-              className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full border border-[#D9A441]/50 bg-[#D9A441]/8 px-8 py-3.5 text-xs font-semibold tracking-[0.16em] uppercase text-[#FFE4A1] transition-all duration-300 hover:bg-[#D9A441] hover:text-[#07090C]"
-            >
-              <span>
-                {showAll
-                  ? t.common.showLess
-                  : `${t.common.viewAll} (${filtered.length})`}
-              </span>
-              {showAll ? (
-                <ChevronUp className="h-4 w-4" />
-              ) : (
+        {/* Smart Pagination Controls */}
+        {filtered.length > INITIAL_VISIBLE && (
+          <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
+            {remaining > 0 && (
+              <button
+                type="button"
+                onClick={() =>
+                  setVisibleCount((prev) =>
+                    Math.min(filtered.length, prev + LOAD_STEP)
+                  )
+                }
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#D9A441] px-7 py-3 text-xs font-bold tracking-[0.14em] uppercase text-[#07090C] transition-colors hover:bg-[#FFE4A1]"
+              >
+                <span>
+                  {t.common.viewAll} (+{Math.min(remaining, LOAD_STEP)})
+                </span>
                 <ChevronDown className="h-4 w-4" />
-              )}
-            </button>
+              </button>
+            )}
+
+            {remaining > LOAD_STEP && (
+              <button
+                type="button"
+                onClick={() => setVisibleCount(filtered.length)}
+                className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#D9A441]/50 bg-[#D9A441]/8 px-6 py-3 text-xs font-semibold tracking-[0.14em] uppercase text-[#FFE4A1] transition-colors hover:bg-[#D9A441] hover:text-[#07090C]"
+              >
+                Show All ({filtered.length})
+              </button>
+            )}
+
+            {visibleCount > INITIAL_VISIBLE && (
+              <button
+                type="button"
+                onClick={() => setVisibleCount(INITIAL_VISIBLE)}
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3 text-xs font-semibold tracking-[0.14em] uppercase text-[#A5A5A5] transition-colors hover:border-white/35 hover:text-[#F5F3EE]"
+              >
+                <span>{t.common.showLess}</span>
+                <ChevronUp className="h-4 w-4" />
+              </button>
+            )}
           </div>
         )}
       </div>

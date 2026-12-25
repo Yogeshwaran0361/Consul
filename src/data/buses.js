@@ -1,6 +1,9 @@
+import { ADDITIONAL_SOLD_BUSES } from './additionalSoldBuses';
+
 /**
  * Real completed bus handover photographs extracted directly from the
- * consultancy's supplied ZIP archive.
+ * consultancy's supplied ZIP archives (deduplicated strictly so every
+ * photograph appears once).
  *
  * Guidelines observed strictly:
  * - Zero stock or generated photographs.
@@ -9,7 +12,7 @@
  * - All customer photographs preserved intact and displayed respectfully.
  */
 
-export const SOLD_BUSES = [
+export const FEATURED_SOLD_BUSES = [
   {
     id: 'sri-rama-jayam',
     title: 'Sri Rama Jayam',
@@ -264,6 +267,8 @@ export const SOLD_BUSES = [
     showroomAccent: '#F59E0B',
   },
 ];
+
+export const SOLD_BUSES = [...FEATURED_SOLD_BUSES, ...ADDITIONAL_SOLD_BUSES];
 
 export const GALLERY_FILTERS = [
   { id: 'all', label: 'All Handovers' },

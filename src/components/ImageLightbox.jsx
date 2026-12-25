@@ -13,8 +13,18 @@ export default function ImageLightbox({
 }) {
   const { t } = useLanguage();
   const touchStartX = useRef(null);
+  const thumbRefs = useRef([]);
   const isOpen = currentIndex !== null && items && items[currentIndex];
   const bus = isOpen ? items[currentIndex] : null;
+
+  useEffect(() => {
+    if (!isOpen) return;
+    thumbRefs.current[currentIndex]?.scrollIntoView({
+      inline: 'center',
+      block: 'nearest',
+      behavior: 'smooth',
+    });
+  }, [isOpen, currentIndex]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -164,6 +174,9 @@ export default function ImageLightbox({
               {items.map((item, idx) => (
                 <button
                   key={item.id}
+                  ref={(el) => {
+                    thumbRefs.current[idx] = el;
+                  }}
                   type="button"
                   onClick={() => onSelectIndex(idx)}
                   className={`relative h-12 w-12 shrink-0 overflow-hidden rounded-lg border-2 transition-all ${
