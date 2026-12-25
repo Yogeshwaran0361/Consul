@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://srisabariconsulting.vercel.app/sitemap.xml
+Sitemap: https://srisabariconsultingkaraikudi.vercel.app/sitemap.xml
