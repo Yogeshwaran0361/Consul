@@ -132,18 +132,18 @@ export default function OwnerPage({ onBack }) {
                 <span>{t.owner.badge}</span>
               </div>
 
-              <h1 className="mt-5 font-display font-bold uppercase tracking-[-0.025em] leading-[1.02] text-[clamp(2.2rem,5vw,3.8rem)] text-[#F5F3EE]">
+              <h1 className="mt-5 font-display font-bold uppercase tracking-[-0.025em] leading-[1.06] text-[clamp(2rem,4.6vw,3.5rem)] text-[#F5F3EE]">
                 <GoldenSparkleText
-                  text="K. SABARI"
+                  text="K. SABARI, DME"
                   mode="entrance"
                   immediate
                   delay={0.12}
                 />
               </h1>
 
-              <p className="mt-2 inline-flex items-center gap-2 text-base sm:text-lg font-semibold tracking-[0.08em] text-[#FFE4A1]">
+              <p className="mt-2 inline-flex items-center gap-2 text-base sm:text-lg font-semibold tracking-[0.06em] text-[#FFE4A1]">
                 <Award className="h-4 w-4 text-[#D9A441]" />
-                <span>DME — {t.owner.role}</span>
+                <span>{t.owner.role}</span>
               </p>
 
               <p className="mt-1 text-sm font-medium text-[#A5A5A5]">

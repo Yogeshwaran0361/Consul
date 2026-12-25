@@ -69,15 +69,12 @@ export default function OwnerSection({ onOpenOwnerPage }) {
               {t.owner.eyebrow}
             </p>
 
-            <h2 className="mt-4 font-display font-bold uppercase tracking-[-0.025em] leading-[1.02] text-[clamp(2.2rem,5vw,4.1rem)] text-[#F5F3EE]">
+            <h2 className="mt-4 font-display font-bold uppercase tracking-[-0.025em] leading-[1.06] text-[clamp(2.1rem,4.8vw,3.9rem)] text-[#F5F3EE]">
               <GoldenSparkleText
-                text="K. SABARI"
+                text="K. SABARI, DME"
                 mode="entrance"
                 className="inline-block"
-              />{' '}
-              <span className="text-[#FFE4A1]/90 text-[0.6em] font-semibold tracking-[0.08em] align-baseline">
-                DME
-              </span>
+              />
             </h2>
 
             <p className="mt-2 text-sm sm:text-base font-medium tracking-[0.08em] text-[#D9A441] uppercase">
